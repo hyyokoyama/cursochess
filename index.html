@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso de xadrez em 8 aulas</title>
+<meta name="claude:search" content="Curso de xadrez em português, em oito aulas, para sair da faixa dos 700 de rating: processo de pensamento, peças soltas, tática, planos de meio-jogo, estrutura de peões, ataque ao rei, finais e análise. Página longa em tons pastel com tabuleiros interativos que mostram as jogadas lance a lance, exercícios com respostas escondidas e um cartão-resumo. Funciona como apostila ou guia de estudo de xadrez.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Nunito+Sans:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f4fc;--ink:#2f2a3d;--soft:#6b6480;--card:#ffffff;--line:#e6e0f0;
+--lav:#dcd3f5;--mint:#c8ecdd;--peach:#ffd8c6;--pink:#f8cbdc;--sky:#cfe3f8;--butter:#fbeeb3;--sage:#d9e8c4;--lilac:#ecd2f2;
+--acc:#e26d9a;--sq1:#f3f0fa;--sq2:#bfb3e3;--hl:#f9e48b;--mk:#ef7fa8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Lexend,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}
+h3{font-size:22px;margin-top:1.6em}h4{font-size:18px;margin-top:1.2em}
+p,li{max-width:70ch}a{color:inherit}
+.scroll{overflow-x:auto}pre{overflow-x:auto}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--acc),#9b8be0,#6cc3a0);z-index:50;transition:width .1s}
+.hero{background:linear-gradient(135deg,var(--lav) 0%,var(--pink) 45%,var(--peach) 100%);padding:56px 0 64px;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);opacity:.6;animation:float 14s ease-in-out infinite}
+.hero::before{width:340px;height:340px;background:var(--mint);top:-90px;right:8%}
+.hero::after{width:280px;height:280px;background:var(--sky);bottom:-120px;left:-60px;animation-delay:-6s}
+@keyframes float{50%{transform:translate(30px,25px) scale(1.08)}}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,5.5vw,54px);font-weight:800;letter-spacing:-.02em}
+.hero .lead{font-size:19px;color:#4a4360;margin:0 0 22px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.pills li{background:#ffffffb3;backdrop-filter:blur(6px);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+.cta{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;padding:13px 24px;border-radius:14px;font-weight:700;transition:transform .2s,box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px #2f2a3d40}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr);gap:28px}}
+</style>
+<div id="bar"></div>
+<header class="hero">
+ <div class="wrap hgrid">
+  <div>
+   <h1>Xadrez em 8 aulas: do 700 ao próximo nível</h1>
+   <p class="lead">Um método para parar de entregar peças, enxergar táticas e saber o que fazer no meio-jogo. Cada aula traz tabuleiros que mostram as jogadas lance a lance, exercícios e tarefas para a semana.</p>
+   <ul class="pills"><li>8 aulas</li><li>24 tabuleiros interativos</li><li>Exercícios com respostas</li><li>Cartão-resumo</li></ul>
+   <a class="cta" href="#aula1">Começar pela Aula 1</a>
+  </div>
+  <div class="bd hero-bd" data-b="a1_legal" data-auto="1"></div>
+ </div>
+</header>
+
+<style>
+nav.top{background:#ffffffd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:40}
+nav.top .scroll{display:flex;gap:6px;padding:10px 20px;max-width:1180px;margin:0 auto;white-space:nowrap}
+nav.top a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;transition:background .2s}
+nav.top a:hover,nav.top a.on{background:var(--lav)}
+@media(min-width:900px){nav.top{position:sticky;top:0}}
+</style>
+<nav class="top" aria-label="Aulas"><div class="scroll">
+ <a href="#rotina">Rotina</a><a href="#aula1">1 · Pensamento</a><a href="#aula2">2 · Peças soltas</a><a href="#aula3">3 · Tática</a><a href="#aula4">4 · Plano</a><a href="#aula5">5 · Peões</a><a href="#aula6">6 · Ataque ao rei</a><a href="#aula7">7 · Finais</a><a href="#aula8">8 · Abertura e análise</a><a href="#cartao">Cartão</a>
+</div></nav>
+
+<style>
+section.les{padding:64px 0;background:linear-gradient(180deg,var(--c) 0,var(--bg) 340px)}
+.lhead{display:flex;gap:20px;align-items:center;margin-bottom:28px}
+.num{flex:none;width:74px;height:74px;border-radius:24px;background:#fff;display:grid;place-items:center;font:800 34px Lexend,sans-serif;box-shadow:0 8px 24px #2f2a3d1a;transform:rotate(-4deg)}
+.lhead h2{font-size:clamp(28px,4vw,42px);margin:0}
+.lhead p{margin:4px 0 0;color:var(--soft)}
+.card{background:var(--card);border-radius:22px;padding:26px 28px;margin:22px 0;box-shadow:0 2px 0 var(--line),0 12px 32px #2f2a3d0d;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 0 var(--line),0 18px 40px #2f2a3d17}
+.card>h3:first-child{margin-top:0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.cols .card{margin:0}
+.tip{background:var(--butter);border-radius:16px;padding:14px 18px;margin:16px 0;font-weight:700;max-width:72ch}
+.warn{background:var(--peach)}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding:10px 0 10px 52px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:36px;height:36px;border-radius:12px;background:var(--c,var(--lav));display:grid;place-items:center;font:800 17px Lexend,sans-serif}
+table{border-collapse:separate;border-spacing:0;width:100%;margin:12px 0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+th,td{padding:10px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--c,var(--lav));font-family:Lexend,sans-serif;font-weight:700;font-size:15px}
+tr:last-child td{border-bottom:0}
+tbody tr{transition:background .2s}tbody tr:hover{background:#faf7ff}
+details.ans{background:#fff;border-radius:16px;margin:10px 0;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+details.ans summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none;display:flex;gap:10px;align-items:baseline}
+details.ans summary::-webkit-details-marker{display:none}
+details.ans summary::after{content:"Ver resposta";margin-left:auto;flex:none;font-size:13px;background:var(--c,var(--lav));padding:3px 10px;border-radius:999px}
+details.ans[open] summary::after{content:"Esconder"}
+details.ans div{padding:0 18px 16px;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+.next{margin-top:28px;font-style:italic;color:var(--soft)}
+@media(max-width:600px){.card{padding:20px}.lhead{gap:14px}.num{width:58px;height:58px;font-size:26px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-7.5em;font-weight:700;white-space:normal}.stack td:empty{display:none}}
+
+/* tabuleiro */
+figure.fig{margin:26px 0;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:26px;align-items:start;background:#fff;border-radius:24px;padding:22px;box-shadow:0 12px 36px #2f2a3d12}
+@media(max-width:760px){figure.fig{grid-template-columns:minmax(0,1fr)}}
+figure.fig figcaption h4{margin-top:0}
+.bd{width:100%;max-width:420px}
+.hero-bd{max-width:460px;justify-self:center;width:100%}
+.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));aspect-ratio:1;border-radius:14px;overflow:hidden;box-shadow:0 0 0 6px #fff,0 0 0 8px var(--sq2),0 16px 34px #2f2a3d2e;position:relative}
+.sq{position:relative;display:grid;place-items:center;background:var(--sq1);overflow:hidden}
+.sq.d{background:var(--sq2)}
+.sq.h{background:var(--hl)}.sq.d.h{background:#f2d36d}
+.sq.m::after{content:"";position:absolute;inset:14%;border-radius:50%;border:3px solid var(--mk);opacity:.85}
+.sq.k{background:radial-gradient(circle,#ff8fa8 0,#f6b8c8 55%,transparent 75%)}
+.sq .co{position:absolute;font:700 10px Lexend,sans-serif;opacity:.55;pointer-events:none}
+.sq .r{top:2px;left:3px}.sq .f{bottom:1px;right:3px}
+.pc{font-size:min(9vw,40px);line-height:1;font-family:"Segoe UI Symbol","Noto Sans Symbols 2","DejaVu Sans","Apple Symbols",sans-serif;user-select:none;animation:pop .28s ease-out}
+.hero-bd .pc{font-size:min(9vw,42px)}
+.pc.w{color:#fff;text-shadow:0 0 1px #2f2a3d,1px 1px 0 #2f2a3d,-1px -1px 0 #2f2a3d,1px -1px 0 #2f2a3d,-1px 1px 0 #2f2a3d,0 3px 6px #2f2a3d55}
+.pc.b{color:#2f2a3d;text-shadow:0 2px 4px #2f2a3d40}
+@keyframes pop{from{transform:scale(.6);opacity:.2}}
+.ctl{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap;align-items:center}
+.ctl button{font:700 15px Lexend,sans-serif;min-width:44px;height:44px;border:0;border-radius:12px;background:var(--lav);color:var(--ink);cursor:pointer;transition:transform .15s,background .2s}
+.ctl button:hover{transform:translateY(-1px);background:var(--pink)}
+.ctl button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ctl .play{padding:0 14px}
+.btitle{font:700 15px Lexend,sans-serif;margin:0 0 10px}
+.mv{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.mv button{font:600 14px "Nunito Sans",sans-serif;border:0;border-radius:9px;padding:5px 9px;min-height:32px;background:var(--sq1);color:var(--ink);cursor:pointer;transition:background .2s}
+.mv button.on{background:var(--hl);font-weight:800}
+.mv button:hover{background:var(--lav)}
+</style>
+
+<section class="les" id="rotina" style="--c:var(--mint)">
+ <div class="wrap">
+  <div class="lhead rv"><div class="num">★</div><div><h2>Como usar este curso</h2><p>Uma aula por semana, treino curto todos os dias.</p></div></div>
+  <div class="cols rv">
+   <div class="card"><h3>O que esperar</h3><p>Perto de 700, a maioria das partidas é decidida por uma peça deixada sem proteção ou por uma ameaça que não foi vista. Corrigindo isso e ganhando um jeito simples de pensar no meio-jogo, sair de 700 para 1000–1200 em alguns meses é realista. Não existe segredo escondido: o que faz diferença é o treino constante.</p></div>
+   <div class="card"><h3>A regra de ouro</h3><p>Pare de jogar blitz por enquanto. O blitz treina o reflexo de <strong>não</strong> verificar o próprio lance, e essa verificação vale mais pontos de rating do que qualquer abertura.</p></div>
+  </div>
+  <div class="card rv"><h3>Rotina semanal</h3>
+   <table class="stack"><thead><tr><th>Atividade</th><th>Frequência</th></tr></thead><tbody>
+    <tr><td>Puzzles sem pressa</td><td>20–30 min por dia</td></tr>
+    <tr><td>Partidas 15+10 ou mais longas</td><td>3–5 por semana</td></tr>
+    <tr><td>Analisar todas as derrotas</td><td>Depois de cada partida</td></tr>
+    <tr><td>Aula da semana e finais</td><td>1–2 h por semana</td></tr>
+   </tbody></table>
+   <p><strong>Como usar os tabuleiros:</strong> use as setas para avançar e voltar, o botão ▶ para reproduzir a sequência, ou toque num lance da lista para pular até ele. A última jogada fica em amarelo, as casas importantes têm um círculo rosa e o rei em xeque brilha em vermelho.</p>
+  </div>
+ </div>
+</section>
+
+<!-- ================= AULA 1 ================= -->
+<section class="les" id="aula1" style="--c:var(--lav)">
+ <div class="wrap">
+  <div class="lhead rv"><div class="num">1</div><div><h2>O processo de pensamento</h2><p>A aula mais importante do curso.</p></div></div>
+
+  <div class="card rv"><h3>Por que começar por aqui</h3>
+   <p>Você já conhece garfo, cravada e peão passado. Então você não perde por falta de conhecimento. Perde porque, na hora do jogo, <strong>não olha para as coisas certas na ordem certa</strong>.</p>
+   <p>Quase todo mundo perto de 700 pensa assim: "Que lance legal eu posso fazer?" Joga, e no lance seguinte perde um cavalo que estava solto ou leva um garfo que estava na cara.</p>
+   <p>Um jogador forte não é mais inteligente. Ele tem uma <strong>rotina de verificação</strong> tão automática que nem percebe que está fazendo. É isso que você vai construir hoje. No começo vai parecer lento e chato, e essa é a parte mais importante do curso.</p>
+  </div>
+
+  <h3 class="rv">O método: 4 passos antes de cada lance</h3>
+
+  <div class="card rv"><h4>Passo 1 · "O que ele quer?"</h4>
+   <p>Antes de pensar no <em>seu</em> lance, olhe o lance do adversário e pergunte:</p>
+   <ul><li><strong>Que peça ele atacou?</strong></li><li><strong>Que linha ele abriu?</strong> (diagonal, coluna, fileira)</li><li><strong>O que ele ameaça fazer no próximo lance?</strong></li></ul>
+   <p>Todo lance tem uma intenção. Se você não sabe qual é, está jogando de olhos vendados.</p>
+  </div>
+  <figure class="fig rv"><div class="bd" data-b="a1_pastor"></div><figcaption>
+   <h4>Exemplo: a dama que sai cedo</h4>
+   <p>Depois de 1.e4 e5 2.Bc4 Nc6 3.Qh5, a dama ataca o peão de e5, <strong>mas principalmente o f7</strong>, junto com o bispo em c4. A ameaça é Qxf7, mate. Se você pula o Passo 1 e joga um lance "de desenvolvimento" como 3...Nf6??, leva mate.</p>
+   <p>O certo é responder à ameaça: 3...g6 expulsa a dama. Depois de 4.Qf3, ela ameaça o <strong>mesmo</strong> f7 de novo. Passo 1 outra vez: 4...Nf6 defende.</p>
+  </figcaption></figure>
+
+  <div class="card rv"><h4>Passo 2 · Xeques, capturas e ameaças</h4>
+   <p>Agora sim você olha as suas opções, <strong>sempre nesta ordem</strong>, porque são os lances mais forçantes:</p>
+   <ol><li><strong>Xeques:</strong> todos, mesmo os que parecem bobos.</li><li><strong>Capturas:</strong> todas.</li><li><strong>Ameaças:</strong> lances que atacam algo ou preparam mate.</li></ol>
+   <p>Faça isso <strong>para você e para ele</strong>. Muitas vezes o melhor lance é impedir o xeque ou a captura que <em>ele</em> tem.</p>
+  </div>
+  <figure class="fig rv"><div class="bd" data-b="a1_ng5"></div><figcaption>
+   <h4>Exemplo: o cavalo que salta para g5</h4>
+   <p>Depois de 1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5, as pretas aplicam o Passo 1: o cavalo foi para g5 e, junto com o bispo, ataca o f7. A ameaça é <strong>Nxf7</strong>, um garfo na dama (d8) e na torre (h8).</p>
+   <p>A resposta tem que tratar disso, por exemplo 4...d5, que bloqueia o bispo.</p>
+  </figcaption></figure>
+
+  <div class="cols rv">
+   <div class="card"><h4>Passo 3 · Escolha um lance candidato</h4>
+    <p>Se não houver nada forçante, escolha um lance que <strong>melhore sua posição</strong>: desenvolver uma peça, rocar ou colocar uma torre numa coluna aberta. As Aulas 4 e 5 vão te dar critérios para isso. Por enquanto, a regra é: <strong>melhore sua peça mais mal colocada</strong>.</p></div>
+   <div class="card"><h4>Passo 4 · Blunder check</h4>
+    <p>Antes de soltar a peça, imagine o lance já feito e pergunte: <strong>"Agora ele pode me dar xeque, capturar algo ou me ameaçar?"</strong></p>
+    <ul><li><strong>A peça que você moveu</strong> está protegida na casa nova?</li><li><strong>A casa que ela deixou:</strong> o que ela defendia antes e agora não defende mais?</li><li><strong>Peças soltas:</strong> sobrou alguma peça sua sem defensor?</li></ul>
+    <p>Se a resposta for "sim, ele ganha algo", volte ao Passo 3.</p></div>
+  </div>
+
+  <figure class="fig rv"><div class="bd" data-b="a1_legal"></div><figcaption>
+   <h4>A armadilha do presente grátis</h4>
+   <p>Quando o adversário deixa algo valioso de graça, ligue o alarme. Às vezes é só um erro dele, mas às vezes é uma armadilha.</p>
+   <p>No <strong>mate de Legal</strong>, as brancas "deixam" a dama em d1 com 5.Nxe5!. Se as pretas pegam o presente com 5...Bxd1??, vem 6.Bxf7+ Ke7 7.Nd5#.</p>
+   <p class="tip">Antes de aceitar material, olhe os xeques dele.</p>
+  </figcaption></figure>
+
+  <div class="cols rv">
+   <div class="card"><h4>Os 3 erros mais comuns</h4>
+    <ol><li><strong>Fazer o método só quando "parece perigoso".</strong> Os blunders acontecem justamente nas posições calmas. Faça em todo lance.</li>
+    <li><strong>Olhar só as próprias peças.</strong> Metade do método é sobre o adversário.</li>
+    <li><strong>Pular o blunder check porque já "decidiu".</strong> Os 10 segundos finais são os que salvam a partida.</li></ol></div>
+   <div class="card"><h4>"Mas vai ficar muito lento!"</h4>
+    <p>Vai, no começo. É por isso que a tarefa é jogar <strong>15+10</strong>: com 15 minutos e 10 segundos de incremento, sobra tempo para o checklist. Depois de 30 a 50 partidas, ele fica automático, do mesmo jeito que ninguém pensa "embreagem, marcha, acelerador" depois de um tempo dirigindo.</p></div>
+  </div>
+
+  <div class="card rv"><h3>Tarefa da semana</h3>
+   <ol class="steps">
+    <li><strong>Partidas (3 a 5, no ritmo 15+10).</strong> Use os 4 passos em todo lance. Cole o checklist ao lado da tela: O que ele quer? · Xeques, capturas e ameaças · Lance candidato · Blunder check.</li>
+    <li><strong>Análise pós-partida, antes de abrir o motor.</strong> Encontre o momento em que alguém perdeu material e pergunte qual dos 4 passos teria evitado. Foi o Passo 1 (não vi a ameaça) ou o Passo 4 (não verifiquei meu próprio lance)? Anote: em uma semana você descobre seu ponto fraco principal.</li>
+    <li><strong>Puzzles (15 a 20 min por dia, sem cronômetro).</strong> Aplique o Passo 2: liste todos os xeques e capturas antes de escolher.</li>
+   </ol>
+  </div>
+  <p class="tip rv">Resumo: nesse nível, o xadrez se ganha não dando nada de graça e punindo quem dá. O método de 4 passos faz exatamente isso.</p>
+ </div>
+</section>
+
+<!-- ================= AULA 2 ================= -->
+<section class="les" id="aula2" style="--c:var(--mint)">
+ <div class="wrap">
+  <div class="lhead rv"><div class="num">2</div><div><h2>Peças soltas e contagem de trocas</h2><p>A aula que mais vale pontos de rating.</p></div></div>
+
+  <div class="card rv"><p>Volte nas suas derrotas e veja como elas terminaram. A maioria das partidas perto de 700 <strong>não</strong> se decide por estratégia nem por abertura: alguém deixa uma peça sem proteção, o outro pega, e acabou. Na Aula 1 você aprendeu a <em>perguntar</em> se está perdendo algo. Agora vai aprender a <strong>enxergar</strong> e <strong>calcular</strong> isso com segurança.</p></div>
+
+  <div class="cols rv">
+   <div class="card"><h4>Peça pendurada</h4><p>Está sendo atacada e não tem defesa suficiente. Vai ser capturada <strong>agora</strong>.</p></div>
+   <div class="card"><h4>Peça solta</h4><p>Não tem nenhum defensor, mas ninguém ataca ainda. Parece segura, mas não está. Quase toda tática (garfo, ataque duplo, descoberta) só funciona porque existe uma peça solta do outro lado.</p></div>
+  </div>
+  <p class="tip rv">Peça solta cai.</p>
+
+  <figure class="fig rv"><div class="bd" data-b="a2_qa4"></div><figcaption>
+   <h4>O padrão mais comum: xeque que pega a peça solta</h4>
+   <p>O cavalo preto em a5 não tem defensor, o rei está em e8 e a diagonal a4–e8 está livre. <strong>Qa4+</strong> dá xeque no rei e ataca o cavalo ao mesmo tempo. As pretas saem do xeque e perdem o cavalo.</p>
+   <p>O cavalo parecia tranquilo porque ninguém o atacava. Mas estava solto, e isso bastou.</p>
+  </figcaption></figure>
+
+  <figure class="fig rv"><div class="bd" data-b="a2_bs"></div><figcaption>
+   <h4>Exemplo real: gambito Blackburne-Shilling</h4>
+   <p>Depois de 4.Nxe5?, as brancas acham que ganharam um peão. Mas 4...Qg5! ataca <strong>duas coisas</strong>: o cavalo em e5, que está solto, e o peão de g2, que protege o roque.</p>
+   <p>Se as brancas continuarem gananciosas, com 5.Nxf7? Qxg2 6.Rf1 Qxe4+ 7.Be2 Nf3#, é mate.</p>
+  </figcaption></figure>
+
+  <div class="card rv"><h3>Os valores das peças</h3>
+   <table><thead><tr><th>Peão</th><th>Cavalo</th><th>Bispo</th><th>Torre</th><th>Dama</th></tr></thead><tbody><tr><td>1</td><td>3</td><td>3</td><td>5</td><td>9</td></tr></tbody></table>
+   <p>Não é uma regra absoluta (um cavalo bem colocado pode valer mais que uma torre presa), mas é o ponto de partida para decidir trocas.</p>
+  </div>
+
+  <div class="card rv"><h3>Como contar uma troca sem errar</h3>
+   <p>Quase todo mundo nesse nível conta assim: "2 atacantes contra 2 defensores, está seguro." <strong>Isso está incompleto</strong>, e é por isso que tantas peças caem "do nada".</p>
+   <ol class="steps">
+    <li><strong>Peça de menor valor atacando peça de maior valor = perigo</strong>, não importa quantos defensores ela tenha. Sua torre atacada por um bispo e defendida por um peão: o bispo captura, você recaptura e entregou 5 por 3. Peão atacando sua peça? Mova a peça, nem precisa contar.</li>
+    <li><strong>Quem captura primeiro usa a peça mais barata.</strong> Simule sempre do menor valor para o maior.</li>
+    <li><strong>Qualquer lado pode parar a sequência quando quiser.</strong> Cada lado para quando continuar fica ruim para ele.</li>
+   </ol>
+  </div>
+
+  <figure class="fig rv"><div class="bd" data-b="a2_c1"></div><figcaption>
+   <h4>Exemplo 1: dois contra um</h4>
+   <p>O peão preto em e5 é atacado pelo cavalo de f3 e pela dama de e2, e defendido só pelo cavalo de c6.</p>
+   <p>Nxe5 (brancas +1) Nxe5 (pretas +3) Qxe5+ (brancas +3). As brancas ganharam 4 e perderam 3: <strong>+1 peão</strong>.</p>
+  </figcaption></figure>
+
+  <figure class="fig rv"><div class="bd" data-b="a2_c2"></div><figcaption>
+   <h4>Exemplo 2: parar no meio do caminho</h4>
+   <p>O cavalo preto em d5 é atacado pelo peão de c4 e pelo cavalo de c3, e defendido pelo peão de e6 e pela dama de d8. São 2 contra 2, então "está seguro"?</p>
+   <p>cxd5 (brancas +3), exd5 (brancas −1). <strong>As brancas param aqui</strong> com saldo de +2. Se continuassem com Nxd5 Qxd5, a conta voltaria a zero, mas ninguém é obrigado a continuar. O peão atacava o cavalo, então o cavalo estava perdido.</p>
+  </figcaption></figure>
+
+  <div class="cols rv">
+   <div class="card"><h4>Erros de contagem mais comuns</h4>
+    <ol><li><strong>Esquecer o raio X:</strong> duas peças na mesma linha contam as duas, mesmo a de trás.</li>
+    <li><strong>Contar um defensor cravado:</strong> se ele não pode se mover, não defende.</li>
+    <li><strong>Contar o rei sem olhar a casa:</strong> ele só recaptura se a casa não estiver protegida.</li>
+    <li><strong>Esquecer que o defensor pode ser expulso</strong> antes da troca.</li></ol></div>
+   <div class="card"><h4>A varredura de peças soltas</h4>
+    <p>Junte ao blunder check da Aula 1, antes de jogar:</p>
+    <ul><li><strong>Minhas peças:</strong> alguma ficou sem defensor? Alguma está atacada por peça mais barata?</li>
+    <li><strong>Peças dele:</strong> alguma está solta? Procure um lance que a ataque <strong>e</strong> ataque outra coisa.</li></ul>
+    <p>Prefira peças defendidas por peões. A dama não é boa defensora. Cavalo na borda costuma ficar solto.</p></div>
+  </div>
+
+  <div class="card rv"><h3>Exercícios</h3>
+   <details class="ans"><summary>1. Seu cavalo em f3 é atacado pelo bispo de g4 e defendido pelo peão de g2 e pela dama de d1. Está seguro?</summary><div><p><strong>Sim.</strong> Se o bispo captura, você recaptura e a troca é bispo por cavalo, 3 por 3.</p></div></details>
+   <details class="ans"><summary>2. Sua torre em d4 é atacada pelo cavalo de c6 e defendida pelo peão de e3 e pelo cavalo de f3. Está segura?</summary><div><p><strong>Não.</strong> O cavalo (3) ataca a torre (5). Nxd4 exd4 e você fica com saldo de −2. Mova a torre.</p></div></details>
+   <details class="ans"><summary>3. Seu peão em d4 é atacado pelo cavalo de c6 e pela dama de b6, e defendido só pelo cavalo de f3. Você perde algo?</summary><div><p><strong>Sim, um peão.</strong> Nxd4 (pretas +1), Nxd4 (você +3), Qxd4 (pretas +3): as pretas ganham 4 e perdem 3.</p></div></details>
+   <details class="ans"><summary>4. Cavalo preto solto em a5, rei preto em e8, diagonal a4–e8 livre. Que lance procurar?</summary><div><p><strong>Qa4+</strong>, como no tabuleiro acima: xeque e ataque ao cavalo ao mesmo tempo.</p></div></details>
+  </div>
+
+  <div class="card rv"><h3>Tarefa da semana</h3>
+   <ol class="steps">
+    <li><strong>Puzzles com tema</strong> (Lichess → Puzzles → Temas): "Peça pendurada" e "Ataque duplo". Antes de responder, diga em voz alta qual peça está solta.</li>
+    <li><strong>Partidas 15+10</strong> com o método da Aula 1 mais a varredura de peças soltas.</li>
+    <li><strong>Treino de olho (5 min por dia):</strong> pare uma partida sua no meio-jogo e, em 30 segundos, liste todas as peças soltas dos dois lados.</li>
+    <li><strong>Para cada peça perdida, classifique:</strong> (a) não vi que estava solta, (b) contei a troca errado, (c) vi o perigo mas esqueci de verificar.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<!-- ================= AULA 3 ================= -->
+<section class="les" id="aula3" style="--c:var(--pink)">
+ <div class="wrap">
+  <div class="lhead rv"><div class="num">3</div><div><h2>Tática em volume</h2><p>Aprender a punir quem entrega.</p></div></div>
+
+  <div class="card rv"><p>Entre 700 e 1200, a maioria das partidas tem pelo menos uma tática decisiva que um dos lados não viu. Enxergar tática não é talento: é <strong>reconhecimento de padrões</strong>. Um jogador de 1800 "sente" o garfo porque já viu aquele desenho centenas de vezes. Você vai construir esse banco de padrões.</p></div>
+
+  <div class="card rv"><h3>As 5 regras do puzzle</h3>
+   <ol class="steps">
+    <li><strong>Sem cronômetro.</strong> Precisão vem antes da velocidade.</li>
+    <li><strong>Comece pelos xeques, capturas e ameaças</strong>, como no método da Aula 1.</li>
+    <li><strong>Calcule até o fim antes de mexer a peça.</strong> Saiba o que acontece depois da melhor defesa.</li>
+    <li><strong>Pergunte sempre qual é a melhor resposta dele</strong>, não a que você quer que ele jogue.</li>
+    <li><strong>Errou? Entenda o padrão antes de seguir:</strong> que sinal deveria ter te avisado?</li>
+   </ol>
+  </div>
+
+  <div class="card rv"><h3>Os sinais táticos</h3>
+   <table class="stack"><thead><tr><th>Sinal</th><th>Tática provável</th></tr></thead><tbody>
+    <tr><td>Peça solta</td><td>Ataque duplo, garfo</td></tr>
+    <tr><td>Rei exposto</td><td>Xeques, ataques duplos com xeque</td></tr>
+    <tr><td>Peças alinhadas</td><td>Cravada, espeto, descoberta</td></tr>
+    <tr><td>Uma peça defendendo duas coisas</td><td>Sobrecarga, desvio</td></tr>
+    <tr><td>Rei preso atrás dos próprios peões</td><td>Mate no corredor</td></tr>
+    <tr><td>Duas peças a um salto de cavalo</td><td>Garfo de cavalo</td></tr>
+   </tbody></table>
+   <p>Quando vir um desses sinais na partida, <strong>pare e procure</strong>.</p>
+  </div>
+
+  <figure class="fig rv"><div class="bd" data-b="a3_petrov"></div><figcaption>
+   <h4>Ataque descoberto: a armadilha da Petrov</h4>
+   <p>Uma peça sai da frente e revela o ataque da peça de trás, ficando livre para atacar outra coisa. Depois de 4...Nf6??, o lance <strong>5.Nc6+!</strong> revela o xeque da dama em e2 e ataca a dama em d8. As pretas precisam cuidar do xeque e perdem a dama.</p>
+   <p class="tip">Xeque duplo é a versão mais forte: as duas peças dão xeque e a única defesa é mover o rei.</p>
+  </figcaption></figure>
+
+  <figure class="fig rv"><div class="bd" data-b="a3_sobre"></div><figcaption>
+   <h4>Sobrecarga e mate no corredor</h4>
+   <p>Uma peça que defende duas coisas, na prática, não defende nenhuma. A torre preta em d8 defende o bispo <strong>e</strong> a última fileira.</p>
+   <p><strong>Rxd6!</strong> Se 1...Rxd6??, vem <strong>Re8#</strong>: o rei está preso atrás dos próprios peões. As pretas não podem recapturar e ficam com um bispo a menos.</p>
+  </figcaption></figure>
+
+  <figure class="fig rv"><div class="bd" data-b="a3_espeto"></div><figcaption>
+   <h4>Espeto</h4>
+   <p>É o contrário da cravada: você ataca a peça mais valiosa, ela sai, e você captura a de trás. O rei e a torre pretos estão na mesma coluna: <strong>Re1+</strong>, o rei sai e a torre de e8 cai.</p>
+  </figcaption></figure>
+
+  <div class="cols rv">
+   <div class="card"><h4>Desvio e atração</h4><p><strong>Desvio:</strong> forçar uma peça defensora a sair da casa onde ela é importante. <strong>Atração:</strong> forçar uma peça, muitas vezes o rei, a ir para uma casa ruim, onde leva garfo ou mate. A pergunta é: "aquela peça faz um trabalho importante; como tiro ela de lá?"</p></div>
+   <div class="card"><h4>Lance intermediário</h4><p>Antes de recapturar no automático, pergunte: "Existe um xeque ou uma ameaça maior que eu possa fazer antes?" Enfiar um xeque no meio de uma troca muda tudo.</p></div>
+  </div>
+
+  <h3 class="rv">Os mates básicos</h3>
+  <p class="rv">O <strong>mate no corredor</strong> está no tabuleiro da sobrecarga, acima. É o mais comum entre 700 e 1200, para os dois lados: dê "respiro" ao seu rei (h3 ou h6) quando a partida acalmar.</p>
+  <figure class="fig rv"><div class="bd" data-b="a3_beijo"></div><figcaption>
+   <h4>Mate do beijo</h4>
+   <p>A dama encosta no rei, protegida por outra peça ou peão. Aqui, <strong>Qg7#</strong> com o peão de f6 protegendo a dama.</p>
+  </figcaption></figure>
+  <figure class="fig rv"><div class="bd" data-b="a3_sufoc"></div><figcaption>
+   <h4>Mate sufocado</h4>
+   <p>O rei está cercado pelas próprias peças e o cavalo dá o xeque. Com a torre em g8 e os peões em g7 e h7, <strong>Nf7#</strong> e o rei não tem para onde ir.</p>
+  </figcaption></figure>
+
+  <div class="card rv"><h3>Plano de treino diário (20 a 30 min)</h3>
+   <ol class="steps"><li><strong>10 min de tema do dia</strong> (Lichess → Puzzles → Temas).</li><li><strong>15 min de puzzles mistos</strong>, sem dica de tema.</li><li><strong>5 min de revisão</strong> dos puzzles errados ontem.</li></ol>
+   <table class="stack"><thead><tr><th>Dia</th><th>Tema</th></tr></thead><tbody>
+    <tr><td>Segunda</td><td>Ataque descoberto / xeque descoberto</td></tr>
+    <tr><td>Terça</td><td>Sobrecarga e desvio</td></tr>
+    <tr><td>Quarta</td><td>Espeto e cravada</td></tr>
+    <tr><td>Quinta</td><td>Mates (corredor, mate em 1, mate em 2)</td></tr>
+    <tr><td>Sexta</td><td>Garfo e ataque duplo</td></tr>
+    <tr><td>Sábado</td><td>Mistos</td></tr>
+    <tr><td>Domingo</td><td>Revisão dos erros da semana</td></tr>
+   </tbody></table>
+   <p><strong>Caderno de erros:</strong> a cada puzzle errado, anote o padrão que não viu e o sinal que deveria ter avisado. Em duas semanas, você descobre os 2 ou 3 tipos que sempre erra.</p>
+   <p><strong>Repetição:</strong> escolha 50 a 100 puzzles fáceis e resolva o conjunto várias vezes, cada vez mais rápido. A série <strong>Chess Steps</strong> (passos 1 a 3) foi feita para isso. Puzzle Storm e Puzzle Rush são "sobremesa", no máximo uma vez por semana.</p>
+  </div>
+
+  <div class="card rv"><h3>Exercícios</h3>
+   <details class="ans"><summary>1. No tabuleiro da sobrecarga, por que as pretas não podem recapturar depois de Rxd6?</summary><div><p>Porque a torre de d8 também protege a última fileira. Se 1...Rxd6, vem <strong>Re8#</strong>.</p></div></details>
+   <details class="ans"><summary>2. Depois de 4...Nf6?? na Petrov, qual lance ganha a dama?</summary><div><p><strong>5.Nc6+!</strong> Se as pretas bloqueiam com 5...Qe7, o cavalo captura a dama do mesmo jeito.</p></div></details>
+   <details class="ans"><summary>3. Rei preto em e5 e torre preta em e8 na mesma coluna. Sua torre pode chegar a e1. Qual tática?</summary><div><p><strong>Espeto: Re1+.</strong> O rei sai e você captura a torre.</p></div></details>
+   <details class="ans"><summary>4. Rei preto em h8, torre em g8, peões em g7 e h7. Que peça branca dá mate em f7?</summary><div><p><strong>O cavalo.</strong> É o mate sufocado.</p></div></details>
+  </div>
+ </div>
+</section>
+
+<!-- ================= AULA 4 ================= -->
+<section class="les" id="aula4" style="--c:var(--sky)">
+ <div class="wrap">
+  <div class="lhead rv"><div class="num">4</div><div><h2>Como achar um plano no meio-jogo</h2><p>O que fazer quando não há tática.</p></div></div>
+
+  <div class="card rv"><p>A abertura acaba, as peças estão desenvolvidas, não há tática, e vem a pergunta: <strong>"E agora?"</strong> O resultado costuma ser mexer um peão "para fazer alguma coisa", mover a mesma peça de um lado para o outro ou atacar sem preparação. Jogadores fortes também têm posições sem tática; a diferença é que eles têm <strong>perguntas prontas</strong> para esses momentos.</p>
+   <h4>O fluxo do meio-jogo</h4>
+   <ol class="steps"><li>O que ele quer? (Aula 1)</li><li>Existe tática para mim ou para ele? (Aulas 2 e 3)</li><li>Não tem tática? <strong>Hora do plano</strong>, com as 3 perguntas abaixo.</li><li>Blunder check antes de jogar.</li></ol>
+  </div>
+
+  <div class="card rv"><h3>Pergunta 1 · "Qual é a minha pior peça?"</h3>
+   <p>Em quase toda posição calma, <strong>melhorar a peça mais mal colocada</strong> é um bom lance.</p>
+   <table class="stack"><thead><tr><th>Peça</th><th>Sinal de que está mal</th></tr></thead><tbody>
+    <tr><td>Cavalo</td><td>Na borda (a3, h3, a6, h6...), sem casas para ir ou sem função</td></tr>
+    <tr><td>Bispo</td><td>Preso atrás dos próprios peões, na mesma cor das casas dele (o "bispo mau")</td></tr>
+    <tr><td>Torre</td><td>Ainda em a1 ou h1, sem coluna aberta</td></tr>
+    <tr><td>Dama</td><td>Num canto, sem atacar nem defender nada importante</td></tr>
+   </tbody></table>
+   <p><strong>Trace uma rota:</strong> peças, principalmente cavalos, às vezes precisam de 2 ou 3 lances para chegar a uma boa casa. Na Ruy Lopez, as brancas levam o cavalo de b1 para d2, f1 e g3. <strong>Bispo mau:</strong> troque-o ou coloque seus peões na outra cor. <strong>Torre parada:</strong> leve-a para uma coluna aberta.</p>
+  </div>
+
+  <div class="card rv"><h3>Pergunta 2 · "Existe uma casa forte?"</h3>
+   <p class="tip">Posto avançado = uma casa no lado do adversário, protegida por um peão seu, que nenhum peão dele consegue atacar.</p>
+   <p>Um cavalo num posto avançado não pode ser expulso por peões. Muitas vezes o adversário é obrigado a trocar uma peça valiosa só para se livrar dele.</p>
+   <p><strong>Como achar:</strong> olhe as casas da 4ª, 5ª e 6ª fileiras do lado dele, pergunte se algum peão dele ainda pode atacá-las, e leve um cavalo para lá se a resposta for não.</p>
+  </div>
+  <figure class="fig rv"><div class="bd" data-b="a4_d5"></div><figcaption>
+   <h4>O buraco em d5 na Siciliana</h4>
+   <p>Com os peões pretos em d6 e e5 e o peão de c já trocado, a casa <strong>d5</strong> não pode mais ser atacada por nenhum peão preto. Com o peão branco em e4 protegendo, d5 é o posto avançado ideal para um cavalo branco. Boa parte da luta nessas posições gira em torno dessa casa.</p>
+   <p class="tip warn">Cada avanço de peão deixa para trás casas que ele nunca mais vai proteger. Na dúvida, mova uma peça, não um peão.</p>
+  </figcaption></figure>
+
+  <div class="cols rv">
+   <div class="card"><h3>Pergunta 3 · "Onde estão as colunas abertas?"</h3>
+    <p><strong>Coluna aberta:</strong> sem peões de ninguém, a melhor para as torres. <strong>Semiaberta:</strong> sem peão seu, mas com um dele, que vira alvo.</p>
+    <ul><li>Ocupe a coluna aberta antes do adversário.</li><li>Dobre as torres para dominá-la.</li><li>O objetivo é invadir a 7ª fileira (a 2ª, se você joga de pretas).</li></ul></div>
+   <div class="card"><h3>Profilaxia</h3>
+    <p>Pergunte: <strong>"Se ele pudesse jogar de novo agora, qual seria o melhor lance dele?"</strong> Às vezes o melhor plano é impedir o dele.</p>
+    <ul><li>O bispo dele quer ir para g4 cravar seu cavalo de f3? <strong>h3</strong> impede.</li><li>O cavalo dele quer um posto avançado? Controle a casa ou prepare a troca.</li><li>Ele quer abrir uma coluna no seu rei? Reforce a defesa antes de atacar.</li></ul></div>
+  </div>
+
+  <div class="card rv"><h3>Os 3 erros que fazem você se perder</h3>
+   <ol><li><strong>Mexer peão sem motivo.</strong> Peão não volta e pode criar buracos no seu campo.</li>
+   <li><strong>Atacar com poucas peças.</strong> Primeiro traga as peças, depois ataque (Aula 6).</li>
+   <li><strong>Trocar sem pensar.</strong> Estou trocando minha peça ruim pela boa dele? Se for o contrário, não troque.</li></ol>
+   <h4>Exemplo guiado</h4>
+   <p>Você joga de brancas numa Italiana; os dois rocaram e não há tática. <strong>Pior peça?</strong> A torre de a1 parada e o cavalo de d2 sem função. <strong>Casa forte?</strong> Os peões pretos estão em d6 e e5, sem o peão de c: d5 é posto avançado, e o cavalo pode ir por d2–f1–e3–d5. <strong>Coluna aberta?</strong> Se a coluna c estiver aberta, a torre vai para c1. Agora você tem um plano de vários lances, e continua fazendo o método da Aula 1 a cada lance.</p>
+  </div>
+
+  <div class="card rv"><h3>Exercícios</h3>
+   <details class="ans"><summary>1. Cavalo bem colocado em f3, bispo ativo em c4, cavalo em a3 e torre parada em a1. Qual a pior peça e para onde vai?</summary><div><p><strong>O cavalo em a3.</strong> Uma boa rota é a3–c2–e3, de onde controla d5 e f5.</p></div></details>
+   <details class="ans"><summary>2. Peões pretos em d6 e e5, sem peão de c; você tem peão em e4. d5 é posto avançado? E se houvesse peão preto em c7?</summary><div><p><strong>Sim</strong>: e4 protege a casa e nenhum peão preto a ataca. <strong>Com peão em c7, não</strong>: ...c6 expulsaria o cavalo.</p></div></details>
+   <details class="ans"><summary>3. A coluna c não tem peões; a coluna d tem um peão de cada lado. Onde vai a torre?</summary><div><p><strong>Na coluna c</strong>, a aberta.</p></div></details>
+   <details class="ans"><summary>4. Cavalo em f3, dama em d1 e o bispo preto de c8 com caminho livre até g4. Lance profilático?</summary><div><p><strong>h3</strong>, que impede a cravada com ...Bg4.</p></div></details>
+  </div>
+
+  <div class="card rv"><h3>Tarefa da semana</h3>
+   <ol class="steps"><li><strong>Plano escrito:</strong> por volta do lance 12 a 15, escreva o plano numa linha ("cavalo para d5, torre para a coluna c") e confira depois.</li>
+   <li><strong>Leitura:</strong> <em>Lógica do Xadrez Lance a Lance</em> (Irving Chernev), as 3 a 5 primeiras partidas, tentando adivinhar cada lance.</li>
+   <li><strong>Puzzles:</strong> continue os 20 a 30 min diários.</li>
+   <li><strong>Na análise:</strong> ache o momento em que você "não sabia o que fazer" e veja qual pergunta teria ajudado.</li></ol>
+  </div>
+ </div>
+</section>
+
+<!-- ================= AULA 5 ================= -->
+<section class="les" id="aula5" style="--c:var(--sage)">
+ <div class="wrap">
+  <div class="lhead rv"><div class="num">5</div><div><h2>Estrutura de peões</h2><p>O mapa do meio-jogo.</p></div></div>
+
+  <div class="card rv"><p>As peças vão e voltam; os peões só andam para frente e <strong>nunca voltam</strong>. Por isso formam o esqueleto da posição. Sabendo ler a estrutura, você sabe <strong>de que lado atacar</strong>, <strong>quais peões dele são alvos</strong> e <strong>quais casas suas peças devem ocupar</strong>.</p></div>
+
+  <div class="cols rv">
+   <div class="card"><h4>Regra 1 · Ataque para onde seus peões apontam</h4><p>Uma corrente de peões (em diagonal, um protegendo o outro) aponta para um lado do tabuleiro. É ali que você tem espaço e deve atacar.</p></div>
+   <div class="card"><h4>Regra 2 · Ataque a base da corrente</h4><p>A corrente é tão forte quanto o peão de trás, que protege os outros. Destrua-o e a corrente cai.</p></div>
+   <div class="card"><h4>Regra 3 · Conheça a sua ruptura</h4><p>A ruptura é o lance de peão que abre a posição no lugar certo. Pergunte: "Qual lance de peão abre a posição a meu favor?" e prepare-o com peças.</p></div>
+  </div>
+
+  <figure class="fig rv"><div class="bd" data-b="a5_fr"></div><figcaption>
+   <h4>Francesa do Avanço</h4>
+   <p>A corrente branca <strong>d4–e5</strong> aponta para a ala do rei: as brancas atacam ali. A corrente preta <strong>d5–e6</strong> aponta para a ala da dama.</p>
+   <p>A base da corrente branca é <strong>d4</strong>, por isso as pretas jogam <strong>...c5</strong> logo cedo, seguido de ...Nc6 e ...Qb6. (...f6, atacando e5, também é comum.)</p>
+   <p>Na <strong>Índia do Rei</strong> fechada, com peões brancos em d5 e e4 e pretos em d6 e e5, as pretas atacam na ala do rei com ...f5 e as brancas na ala da dama com c4–c5. É uma corrida.</p>
+  </figcaption></figure>
+
+  <div class="card rv"><h3>As fraquezas de peões</h3>
+   <p>Um peão fraco não pode ser defendido por outro peão. Ele precisa de peças para se defender, e peça defendendo peão é peça passiva.</p>
+   <div class="cols">
+    <div><h4>Isolado</h4><p>Sem peões do mesmo lado nas colunas vizinhas. A casa na frente dele vira posto avançado: coloque um cavalo ali e ataque o peão pela coluna.</p></div>
+    <div><h4>Dobrado</h4><p>Dois peões na mesma coluna. Costuma ser fraco no final, mas pode abrir uma coluna para sua torre. Avalie antes de entrar em pânico.</p></div>
+    <div><h4>Atrasado</h4><p>Ficou para trás dos vizinhos e não avança sem ser capturado. O peão de d6 na Siciliana da Aula 4 é atrasado, e é por isso que d5 existe.</p></div>
+    <div><h4>Ilhas</h4><p>Grupos de peões separados por colunas vazias. Menos ilhas é melhor.</p></div>
+   </div>
+  </div>
+
+  <figure class="fig rv"><div class="bd" data-b="a5_iqp"></div><figcaption>
+   <h4>O bloqueio do peão isolado</h4>
+   <p>O peão preto de d5 não tem companheiros nas colunas c e e. A casa <strong>d4</strong>, na frente dele, não pode ser atacada por nenhum peão preto. O cavalo branco se instala ali.</p>
+   <table class="stack"><thead><tr><th>Quem tem o isolado</th><th>O que fazer</th></tr></thead><tbody>
+    <tr><td>Você</td><td>Mantenha as peças e jogue ativamente: o peão dá espaço e casas boas.</td></tr>
+    <tr><td>O adversário</td><td>Troque peças e bloqueie a casa da frente com um cavalo.</td></tr>
+   </tbody></table>
+  </figcaption></figure>
+
+  <figure class="fig rv"><div class="bd" data-b="a5_maj"></div><figcaption>
+   <h4>Maioria de peões e o candidato</h4>
+   <p>As brancas têm 3 contra 2 na ala da dama. Avance <strong>primeiro o peão que não tem peão adversário na frente</strong>, o candidato: aqui, o peão de c. Os outros dois servem de apoio.</p>
+   <p>Uma maioria na ala da dama é vantagem clássica para o final: o peão passado nasce longe do rei adversário, que normalmente rocou do outro lado. Peões passados devem avançar; se o passado for dele, bloqueie-o com uma peça, de preferência um cavalo.</p>
+  </figcaption></figure>
+
+  <div class="cols rv">
+   <div class="card"><h4>Estrutura e peças</h4><ul><li><strong>Posição fechada:</strong> cavalos são melhores, pulam os peões.</li><li><strong>Posição aberta:</strong> bispos são melhores.</li><li><strong>Bispo bom:</strong> coloque os peões na cor oposta à do seu bispo.</li></ul></div>
+   <div class="card"><h4>A leitura de 1 minuto</h4><ol><li>Para onde apontam as correntes?</li><li>Qual é a minha ruptura? E a dele?</li><li>Quais peões dele são fracos?</li><li>Quais peões meus são fracos?</li><li>Alguém tem maioria em algum lado?</li></ol></div>
+  </div>
+
+  <div class="card rv"><h3>Exercícios</h3>
+   <details class="ans"><summary>1. Na Francesa do Avanço, de que lado as brancas atacam e qual a ruptura das pretas?</summary><div><p>Brancas atacam na <strong>ala do rei</strong>. A ruptura das pretas é <strong>...c5</strong>, contra a base d4 (...f6 também).</p></div></details>
+   <details class="ans"><summary>2. As pretas têm um peão isolado em d5. Onde vai seu cavalo?</summary><div><p><strong>Em d4</strong>, a casa da frente.</p></div></details>
+   <details class="ans"><summary>3. Você tem um isolado em d4 e ele oferece troca de damas. Bom ou ruim?</summary><div><p><strong>Em geral, ruim.</strong> Cada troca deixa o isolado mais fraco.</p></div></details>
+   <details class="ans"><summary>4. Peões em a2, b2 e c2 contra a7 e b7. Qual avança primeiro?</summary><div><p><strong>O peão de c</strong>, o candidato.</p></div></details>
+   <details class="ans"><summary>5. Posição fechada: trocar seu cavalo pelo bispo dele é bom?</summary><div><p><strong>Em geral, não.</strong> Em posição fechada o cavalo costuma valer mais.</p></div></details>
+  </div>
+
+  <div class="card rv"><h3>Tarefa da semana</h3>
+   <ol class="steps"><li><strong>Estude a estrutura das suas aberturas</strong> (a principal de brancas e a de pretas): para onde apontam os peões e quais são as rupturas.</li>
+   <li><strong>Partidas 15+10:</strong> no fim da abertura, faça a leitura de 1 minuto e escreva o plano.</li>
+   <li><strong>Na análise:</strong> eu ataquei os peões fracos dele? Protegi os meus?</li>
+   <li><strong>Continue</strong> os puzzles e o Chernev, reparando como os planos nascem da estrutura.</li></ol>
+  </div>
+ </div>
+</section>
+
+<!-- ================= AULA 6 ================= -->
+<section class="les" id="aula6" style="--c:var(--peach)">
+ <div class="wrap">
+  <div class="lhead rv"><div class="num">6</div><div><h2>Ataque e defesa do rei</h2><p>Ataque não é coragem, é matemática.</p></div></div>
+
+  <div class="card rv"><p>O roteiro comum perto de 700: você manda a dama sozinha atrás do rei, ela não consegue nada, volta, e o adversário ganhou tempo e um peão. Um ataque funciona quando você tem <strong>mais peças atacando do que ele tem defendendo</strong>.</p>
+   <h4>Checklist: posso atacar?</h4>
+   <ol class="steps"><li><strong>O rei dele está fraco?</strong> Peões avançados, buracos, rei no centro?</li><li><strong>Tenho mais atacantes que ele tem defensores?</strong> Conte.</li><li><strong>O centro está estável?</strong> Senão, ele contra-ataca ali.</li><li><strong>Meu rei está seguro?</strong></li></ol>
+   <p class="tip">Nunca ataque com uma ou duas peças. Traga pelo menos três para perto do rei antes de começar.</p>
+  </div>
+
+  <div class="cols rv">
+   <div class="card"><h4>Rei no centro</h4><p>Abra o centro, mesmo custando um peão. Torres nas colunas e e d. Use xeques para impedir o roque.</p></div>
+   <div class="card"><h4>Roques do mesmo lado</h4><p>Ataque com peças, não com peões. Levante a torre pela 3ª fileira (e1–e3–g3/h3). Elimine o cavalo de f6, o melhor defensor. Leve dama e outra peça para a mesma casa fraca (h7 ou g7).</p></div>
+   <div class="card"><h4>Roques opostos</h4><p>Agora vale avançar os peões. É uma corrida: quem abrir colunas primeiro vence, e velocidade vale mais que um peão.</p></div>
+  </div>
+
+  <figure class="fig rv"><div class="bd" data-b="a6_grego"></div><figcaption>
+   <h4>O sacrifício clássico Bxh7+</h4>
+   <p><strong>Condições típicas:</strong> bispo em d3 apontando para h7; nenhum cavalo preto em f6 (aqui o peão de e5 o mantém longe); cavalo branco que chega a g5; dama que chega a h5; e nenhuma peça preta controlando g5.</p>
+   <p><strong>1.Bxh7+ Kxh7 2.Ng5+ Kg8 3.Qh5</strong>, ameaçando Qh7#. A dama e o cavalo atacam h7 juntos.</p>
+   <p class="tip warn">Se o rei não voltar para g8 (indo para g6 ou h6), as contas ficam mais complicadas. Só faça o sacrifício com todas as condições presentes, e calcule as respostas do rei.</p>
+  </figcaption></figure>
+
+  <figure class="fig rv"><div class="bd" data-b="a6_qh6"></div><figcaption>
+   <h4>Dama e cavalo contra o roque com ...g6</h4>
+   <p>Sem o bispo de casas escuras, as casas f6 e h6 ficam sem dono. Dama em h6 e cavalo em g5: <strong>Qxh7#</strong>, com o cavalo protegendo a dama.</p>
+   <p>Cuidado ao trocar seu bispo de casas escuras depois de jogar ...g6 (ou g3 de brancas).</p>
+  </figcaption></figure>
+
+  <div class="cols rv">
+   <div class="card"><h4>Abrir a coluna com o peão</h4><p>Nos roques opostos, o peão de g ou h avança até encostar nos peões do roque. Quando eles se trocam, abre uma coluna para as torres. Muitas vezes vale perder um peão para isso.</p></div>
+   <div class="card"><h4>A conexão com a Aula 3</h4><p>Quase todo ataque termina numa tática: mate no corredor, descoberta, sobrecarga, desvio. O ataque cria as condições e a tática finaliza.</p></div>
+  </div>
+
+  <div class="card rv"><h3>Como se defender</h3>
+   <ol class="steps">
+    <li><strong>Não mexa os peões do roque sem motivo.</strong> h6, g6 e g5 criam buracos.</li>
+    <li><strong>Troque as peças atacantes</strong>, principalmente a dama.</li>
+    <li><strong>Traga defensores.</strong> O cavalo em f6 (ou f3) é o melhor.</li>
+    <li><strong>Contra-ataque no centro.</strong> Ataque no flanco se responde com ação no centro.</li>
+    <li><strong>Faça o respiro na hora certa</strong>, com a posição calma.</li>
+    <li><strong>Conte as ameaças reais antes de entrar em pânico.</strong> Muitas vezes são menores do que parecem.</li>
+   </ol>
+   <p class="tip warn">O erro mais comum de quem defende: devolver material sem necessidade, ou mexer um peão que abre o próprio rei.</p>
+  </div>
+
+  <div class="card rv"><h3>Exercícios</h3>
+   <details class="ans"><summary>1. Bispo em d3, cavalo em f3, dama em d1, peão em e5; pretas rocadas sem cavalo em f6 e sem controle de g5. Qual o sacrifício?</summary><div><p><strong>Bxh7+! Kxh7, Ng5+ Kg8, Qh5</strong>, ameaçando Qh7#.</p></div></details>
+   <details class="ans"><summary>2. Você rocou na ala da dama e ele na do rei. Estratégia geral?</summary><div><p><strong>Avance os peões contra o rei dele</strong> (g4–g5, h4–h5) e abra colunas rápido.</p></div></details>
+   <details class="ans"><summary>3. Dama e cavalo dele atacam seu rei e você pode trocar damas. Boa ideia?</summary><div><p><strong>Sim, em geral ótima.</strong> Sem a dama o ataque perde a força.</p></div></details>
+   <details class="ans"><summary>4. As pretas jogaram ...g6 e perderam o bispo de casas escuras; sua dama chega a h6 e o cavalo a g5. Ameaça?</summary><div><p><strong>Qxh7#</strong>, com o cavalo protegendo a dama.</p></div></details>
+   <details class="ans"><summary>5. Roques do mesmo lado: avançar seus peões g e h?</summary><div><p><strong>Em geral, não.</strong> Isso expõe seu próprio rei. Ataque com peças.</p></div></details>
+  </div>
+
+  <div class="card rv"><h3>Tarefa da semana</h3>
+   <ol class="steps"><li><strong>Puzzles com tema:</strong> "Ataque na ala do rei", "Mate em 2" e "Mate em 3", alternando com os temas da Aula 3.</li>
+   <li><strong>Antes de qualquer ataque,</strong> faça o checklist em voz alta. Faltou condição? Traga mais uma peça.</li>
+   <li><strong>Na análise:</strong> quando atacou, quantas peças você tinha perto do rei? Quando foi atacado, qual princípio de defesa esqueceu?</li>
+   <li><strong>Leitura:</strong> repare no Chernev como os ataques começam depois que tudo está desenvolvido.</li></ol>
+  </div>
+ </div>
+</section>
+
+<!-- ================= AULA 7 ================= -->
+<section class="les" id="aula7" style="--c:var(--butter)">
+ <div class="wrap">
+  <div class="lhead rv"><div class="num">7</div><div><h2>Trocas e finais essenciais</h2><p>Transformar vantagem em vitória.</p></div></div>
+
+  <div class="card rv"><p>Ganhar uma peça é metade do trabalho. A outra metade é <strong>converter</strong>: simplificar e chegar a um final que você sabe ganhar. E, quando você está atrás, saber trocar (ou não) pode salvar a partida.</p>
+   <table class="stack"><thead><tr><th>Situação</th><th>O que fazer</th></tr></thead><tbody>
+    <tr><td>Com vantagem de material</td><td><strong>Troque peças, não peões.</strong> Quanto menos peças, maior o peso da sua peça extra.</td></tr>
+    <tr><td>Com desvantagem de material</td><td><strong>Evite trocar peças</strong> e mantenha a posição complicada. Se trocar, troque peões: com poucos peões, o empate fica mais provável.</td></tr>
+   </tbody></table>
+   <ul><li>Troque sua peça ruim pela peça boa dele.</li><li>Sendo atacado, troque as peças atacantes; atacando, evite trocas.</li><li>Posição apertada? Trocas aliviam.</li><li><strong>Antes de trocar para um final, verifique o final de peões.</strong></li></ul>
+  </div>
+
+  <div class="cols rv">
+   <div class="card"><h4>O rei vira peça de ataque</h4><p>Com as damas fora, centralize o rei: ele apoia seus peões e ataca os dele.</p></div>
+   <div class="card"><h4>Peões passados devem avançar</h4><p>O peão passado afastado puxa o rei adversário para longe enquanto o seu ataca do outro lado.</p></div>
+   <div class="card"><h4>Torre atrás do passado</h4><p>Do seu peão, para empurrá-lo; do peão dele, para atacá-lo. E torre ativa vale mais que torre passiva, às vezes mais que um peão.</p></div>
+  </div>
+
+  <div class="card rv"><h3>Os mates básicos</h3>
+   <div class="cols">
+    <div><h4>Dama + rei contra rei</h4><p>Encurrale o rei com a dama a um "salto de cavalo" de distância, acompanhando cada movimento dele. Na borda, traga seu rei e dê mate com a dama protegida. <strong>Antes de cada lance, verifique se ele ainda tem lance legal</strong>, ou será afogamento.</p></div>
+    <div><h4>Torre + rei contra rei</h4><p>A torre forma uma "caixa" em volta do rei e a caixa encolhe a cada chance. Seu rei protege a torre e empurra o dele. Com os reis frente a frente, xeque de torre. Repita até a borda.</p></div>
+   </div>
+  </div>
+
+  <figure class="fig rv"><div class="bd" data-b="a7_quad"></div><figcaption>
+   <h4>Regra do quadrado</h4>
+   <p>Imagine um quadrado com um lado indo do peão até a promoção (aqui, de a5 a d8, marcado em rosa). Se o rei adversário consegue entrar nele na sua vez, alcança o peão.</p>
+   <p>Com as pretas jogando, 1...Kd6 entra no quadrado e o peão cai. Se fosse a vez das brancas, 1.a6 encolheria o quadrado para a6–c8 e o rei não chegaria a tempo.</p>
+  </figcaption></figure>
+
+  <div class="card rv"><h3>A oposição</h3>
+   <p>Os reis estão em <strong>oposição</strong> quando ficam frente a frente na mesma coluna com uma casa entre eles. Quem <strong>não</strong> tem a vez "tem a oposição", e quem tem a vez precisa ceder espaço. Os dois tabuleiros abaixo têm a mesma posição: só muda quem joga.</p>
+  </div>
+  <figure class="fig rv"><div class="bd" data-b="a7_op_b"></div><figcaption>
+   <h4>Vez das pretas: brancas ganham</h4>
+   <p>As brancas têm a oposição. O rei preto precisa sair do caminho e o branco avança para uma das <strong>casas-chave</strong> (d6, e6, f6, em rosa). Por exemplo, 1...Kd7 2.Kf6, e o peão passa.</p>
+   <p class="tip">Para um peão na 2ª, 3ª ou 4ª fileira, as casas-chave são as três casas duas fileiras à frente dele. Se seu rei chega a uma delas, você ganha, não importa quem joga.</p>
+  </figcaption></figure>
+  <figure class="fig rv"><div class="bd" data-b="a7_op_w"></div><figcaption>
+   <h4>Vez das brancas: empate</h4>
+   <p>As pretas mantêm a oposição a cada lance. Quando o peão chega à 7ª fileira com xeque, o rei preto fica na frente dele, e depois de 6.Ke6 as pretas não têm lance: <strong>afogamento</strong>.</p>
+   <p><strong>Quando você defende:</strong> fique na frente do peão, pegue a oposição e recue em linha reta.</p>
+  </figcaption></figure>
+  <figure class="fig rv"><div class="bd" data-b="a7_torre"></div><figcaption>
+   <h4>A exceção: peão de torre</h4>
+   <p>Com peão na coluna a ou h, se o rei que defende chega ao canto da frente do peão, <strong>é empate</strong>, mesmo com o rei atacante bem colocado. Lembre disso antes de trocar tudo: às vezes um peão de torre a mais não ganha.</p>
+  </figcaption></figure>
+
+  <div class="card rv"><h3>Finais de torre: o básico</h3>
+   <ul><li><strong>Corte o rei adversário</strong> com a torre numa coluna ou fileira.</li>
+   <li><strong>Defesa de Philidor</strong> (defendendo com um peão a menos): torre na 3ª fileira do seu lado, impedindo o rei dele de avançar. Quando o peão chegar a essa fileira, a torre vai para trás e dá xeques pelas costas.</li>
+   <li>A <strong>posição de Lucena</strong> (ganhar torre e peão contra torre construindo uma "ponte") é o próximo passo, quando os anteriores estiverem sólidos.</li></ul>
+  </div>
+
+  <div class="card rv"><h3>Exercícios</h3>
+   <details class="ans"><summary>1. Você ganhou um cavalo e ele oferece troca de damas. Aceita?</summary><div><p><strong>Sim.</strong> Com vantagem, troque peças.</p></div></details>
+   <details class="ans"><summary>2. Rei branco em e5, peão em e4, rei preto em e7. Resultado com as pretas jogando? E com as brancas?</summary><div><p><strong>Pretas jogam: brancas ganham</strong> (oposição e casa-chave). <strong>Brancas jogam: empate</strong> (afogamento).</p></div></details>
+   <details class="ans"><summary>3. Peão branco em a5, rei preto em e5. Promove se for a vez das pretas? E das brancas?</summary><div><p><strong>Vez das pretas:</strong> o rei alcança (1...Kd6 2.a6 Kc7 3.a7 Kb7). <strong>Vez das brancas:</strong> o peão promove.</p></div></details>
+   <details class="ans"><summary>4. Dando mate com dama: qual o perigo principal?</summary><div><p><strong>O afogamento.</strong> Verifique se o rei dele ainda tem lance legal.</p></div></details>
+   <details class="ans"><summary>5. Peão passado em d5 e uma torre. Onde fica a torre?</summary><div><p><strong>Atrás do peão</strong>, na coluna d.</p></div></details>
+   <details class="ans"><summary>6. Rei e peão em h4 contra rei sozinho já em h8. Resultado?</summary><div><p><strong>Empate:</strong> peão de torre com o rei defensor no canto.</p></div></details>
+  </div>
+
+  <div class="card rv"><h3>Tarefa da semana</h3>
+   <ol class="steps"><li><strong>Mates básicos até ficar automático:</strong> Lichess → Aprender → Prática, depois contra o computador.</li>
+   <li><strong>Rei e peão:</strong> na mesma seção, os temas de oposição e casas-chave. Jogue a posição da oposição dos dois lados.</li>
+   <li><strong>Partidas 15+10:</strong> com vantagem, pratique trocar peças e não peões.</li>
+   <li><strong>Na análise:</strong> nas partidas que estavam ganhas e não foram ganhas, troquei certo? Centralizei o rei? Torre atrás do passado?</li>
+   <li><strong>Leitura opcional:</strong> <em>Curso Completo de Finais</em> (Jeremy Silman), capítulos iniciais.</li></ol>
+  </div>
+ </div>
+</section>
+
+<!-- ================= AULA 8 ================= -->
+<section class="les" id="aula8" style="--c:var(--lilac)">
+ <div class="wrap">
+  <div class="lhead rv"><div class="num">8</div><div><h2>Repertório, tempo e análise</h2><p>O que fica em volta do pensamento.</p></div></div>
+
+  <div class="card rv"><h3>Abertura: o mínimo necessário</h3>
+   <p>Perto de 700, quase nenhuma partida é decidida pela abertura. Decorar 15 lances não sobe rating. Você precisa de três coisas: <strong>seguir os princípios</strong>, <strong>conhecer as armadilhas comuns</strong> e <strong>ter um repertório pequeno e repetido</strong>.</p>
+   <ol class="steps"><li>Ocupe ou controle o centro.</li><li>Desenvolva cavalos e bispos.</li><li>Roque cedo, geralmente até o lance 10.</li><li>Não mova a mesma peça duas vezes sem motivo.</li><li>Não tire a dama cedo.</li><li>Conecte as torres: aí a abertura acabou.</li></ol>
+  </div>
+
+  <div class="card rv"><h3>Repertório sugerido de brancas: 1.e4</h3>
+   <table class="stack"><thead><tr><th>Se as pretas jogam</th><th>Você joga</th><th>Ideia</th></tr></thead><tbody>
+    <tr><td>1...e5</td><td>Italiana: 2.Nf3 Nc6 3.Bc4, com c3, d3 e roque</td><td>Desenvolvimento simples; preparar d4 ou atacar na ala do rei</td></tr>
+    <tr><td>1...c5 (Siciliana)</td><td>Alapin: 2.c3, preparando d4</td><td>Evita teoria pesada e ocupa o centro</td></tr>
+    <tr><td>1...e6 ou 1...c6</td><td>Variante do Avanço (peão em e5 no 3º lance)</td><td>A estrutura da Aula 5: ataque na ala do rei</td></tr>
+    <tr><td>1...d5 (Escandinava)</td><td>2.exd5 Qxd5 3.Nc3</td><td>Ganha tempo atacando a dama</td></tr>
+   </tbody></table>
+  </div>
+  <figure class="fig rv"><div class="bd" data-b="a8_ita"></div><figcaption>
+   <h4>A Italiana tranquila</h4>
+   <p>De brancas, c3 e d3 deixam a estrutura sólida e preparam d4 no momento certo. De pretas, <strong>3...Bc5</strong> é mais simples que 3...Nf6, que permite 4.Ng5 contra f7 (Aula 1). Contra a Ruy Lopez (3.Bb5), jogue 3...a6 e desenvolva normalmente.</p>
+  </figcaption></figure>
+  <figure class="fig rv"><div class="bd" data-b="a8_qgd"></div><figcaption>
+   <h4>De pretas contra 1.d4: Gambito da Dama Recusado</h4>
+   <p>1...d5 e 2...e6 contra 2.c4, com ...Nf6, ...Be7 e roque. É sólido e os planos são claros. Contra o Sistema Londres, 1.c4, 1.Nf3 e outras, monte a mesma estrutura.</p>
+   <p class="tip">O mais importante é escolher uma coisa e repetir. Trocar de abertura toda semana deixa você sempre em território desconhecido.</p>
+  </figcaption></figure>
+
+  <div class="cols rv">
+   <div class="card"><h4>Como estudar abertura</h4><ol><li>Aprenda as ideias: para onde apontam os peões, qual é a ruptura, onde vão as peças.</li><li>Só os primeiros 6 a 8 lances de cada linha.</li><li>Depois de cada partida, veja no explorador de aberturas do Lichess onde alguém saiu da linha, e aprenda esse lance.</li></ol></div>
+   <div class="card"><h4>Armadilhas para revisar</h4><ul><li>Mate do pastor (Aula 1)</li><li>Mate de Legal (Aula 1)</li><li>Ng5 contra f7 (Aula 1)</li><li>Blackburne-Shilling (Aula 2)</li><li>Armadilha da Petrov (Aula 3)</li></ul></div>
+  </div>
+
+  <div class="card rv"><h3>Gestão do tempo</h3>
+   <div class="cols">
+    <div><h4>Jogue rápido quando</h4><ul><li>estiver na abertura, dentro do repertório;</li><li>a recaptura for óbvia;</li><li>estiver executando um plano já decidido.</li></ul><p>Nunca sem o blunder check.</p></div>
+    <div><h4>Pare e pense quando</h4><ul><li>ele fizer algo inesperado (sacrifício, troca, ruptura);</li><li>for decidir uma troca (Aula 2);</li><li>for começar um ataque (Aula 6);</li><li>for trocar para um final (Aula 7);</li><li>a abertura acabar e for montar o plano.</li></ul></div>
+   </div>
+   <ul><li>Na abertura, no máximo 1 a 2 minutos nos primeiros 8 a 10 lances.</li><li>Nos momentos críticos, gaste 2 a 4 minutos sem culpa.</li><li>Abaixo de 3 minutos, simplifique e use o incremento para o blunder check.</li><li>Há 5 minutos entre dois lances parecidos? Escolha o mais seguro.</li><li><strong>Perdeu 2 seguidas? Pare por hoje.</strong> E não jogue cansado.</li></ul>
+  </div>
+
+  <div class="card rv"><h3>O método de análise em 5 passos</h3>
+   <ol class="steps">
+    <li><strong>Logo depois, sem motor:</strong> anote onde ficou em dúvida, onde o material mudou e onde acha que a partida se decidiu.</li>
+    <li><strong>Sua própria análise:</strong> o que pensei na hora? O que o checklist diria? Há um lance melhor que eu ache agora? Não pule para o motor.</li>
+    <li><strong>Agora o motor</strong> (gratuito no Lichess): ache os 2 ou 3 erros maiores. Não tente entender todos os lances.</li>
+    <li><strong>Classifique cada erro grave</strong> pela aula que o teria evitado.</li>
+    <li><strong>Diário de partidas:</strong> data, cor, abertura, resultado, erro principal (nº da aula). Depois de 20 partidas, conte: o diário vira seu plano de estudo.</li>
+   </ol>
+   <table class="stack"><thead><tr><th>Aula</th><th>Tipo de erro</th></tr></thead><tbody>
+    <tr><td>1</td><td>Não vi a ameaça dele / pulei o blunder check</td></tr>
+    <tr><td>2</td><td>Deixei peça solta / contei a troca errado</td></tr>
+    <tr><td>3</td><td>Não vi uma tática, minha ou dele</td></tr>
+    <tr><td>4</td><td>Fiquei sem plano / mexi peça ou peão sem rumo</td></tr>
+    <tr><td>5</td><td>Ignorei a estrutura / ataquei do lado errado</td></tr>
+    <tr><td>6</td><td>Ataquei sem preparação / defendi mal</td></tr>
+    <tr><td>7</td><td>Troquei errado / não converti o final</td></tr>
+    <tr><td>8</td><td>Problema de abertura ou de tempo</td></tr>
+   </tbody></table>
+  </div>
+
+  <div class="card rv"><h3>Depois do curso</h3>
+   <p>Não existe atalho que faça o rating crescer sem trabalho. Com esta rotina feita com constância, o caminho costuma ser:</p>
+   <ul><li><strong>700 → 900:</strong> principalmente as Aulas 1 a 3. Parar de entregar e começar a punir.</li><li><strong>900 → 1200:</strong> tática constante, planos simples (Aulas 4 e 5) e finais (Aula 7).</li></ul>
+   <p>O ritmo depende das horas de treino e, principalmente, de analisar as derrotas. Haverá semanas de queda; olhe a tendência de um ou dois meses.</p>
+   <table class="stack"><thead><tr><th>Atividade</th><th>Frequência</th></tr></thead><tbody>
+    <tr><td>Puzzles sem pressa, com caderno de erros</td><td>20–30 min por dia</td></tr>
+    <tr><td>Partidas 15+10 ou mais longas</td><td>3–5 por semana</td></tr>
+    <tr><td>Análise em 5 passos</td><td>Toda partida, principalmente as derrotas</td></tr>
+    <tr><td>Finais (prática do Lichess)</td><td>1 vez por semana</td></tr>
+    <tr><td>Leitura (Chernev, Chess Steps, Silman)</td><td>1–2 h por semana</td></tr>
+    <tr><td>Releitura da aula do seu erro mais comum</td><td>1 vez por mês</td></tr>
+   </tbody></table>
+  </div>
+
+  <div class="card rv"><h3>Exercícios</h3>
+   <details class="ans"><summary>1. Lance 6, dentro do repertório, e você já gastou 3 minutos entre dois lances de desenvolvimento. Está bom?</summary><div><p><strong>Não.</strong> Siga os princípios e guarde o tempo para os momentos críticos.</p></div></details>
+   <details class="ans"><summary>2. Ele sacrificou um cavalo perto do seu rei. Jogar rápido ou pensar?</summary><div><p><strong>Pensar.</strong> Momento crítico: Passo 1, ameaças reais e princípios de defesa.</p></div></details>
+   <details class="ans"><summary>3. Você perdeu um cavalo num ataque duplo de dama que não viu. Qual aula revisar?</summary><div><p><strong>Aula 1</strong> (não viu a ameaça) <strong>e Aula 2</strong> (o cavalo estava solto).</p></div></details>
+   <details class="ans"><summary>4. De pretas: 1.e4 e5 2.Nf3 Nc6 3.Bc4. Seu lance?</summary><div><p><strong>3...Bc5.</strong></p></div></details>
+   <details class="ans"><summary>5. Em 20 partidas, 9 erros graves foram da Aula 2. O que muda?</summary><div><p>Releia a Aula 2, priorize os temas "Peça pendurada" e "Ataque duplo" e reforce a varredura de peças soltas até o diário mostrar menos erros desse tipo.</p></div></details>
+  </div>
+ </div>
+</section>
+
+<style>
+#cartao{padding:72px 0 90px;background:linear-gradient(135deg,var(--mint),var(--sky) 50%,var(--lav))}
+.kc{background:#fff;border-radius:28px;padding:34px;box-shadow:0 24px 60px #2f2a3d26;max-width:820px;margin:0 auto;position:relative}
+.kc h2{font-size:clamp(28px,4vw,38px)}
+.kc label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;cursor:pointer;transition:background .2s}
+.kc label:hover{background:var(--sq1)}
+.kc input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--acc)}
+.kc input:checked+span{text-decoration:line-through;color:var(--soft)}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:26px}
+.sum div{background:var(--bg);border-radius:16px;padding:14px 16px;font-size:15px}
+.sum b{display:block;font-family:Lexend,sans-serif}
+footer{text-align:center;padding:26px;color:var(--soft);font-size:14px}
+</style>
+<section id="cartao">
+ <div class="wrap">
+  <div class="kc rv">
+   <h2>O cartão do curso</h2>
+   <p>Para deixar ao lado do tabuleiro. Marque cada item enquanto treina o hábito.</p>
+   <h4>Antes de cada lance</h4>
+   <label><input type="checkbox"><span><strong>O que ele quer?</strong> Que peça atacou, que linha abriu, o que ameaça.</span></label>
+   <label><input type="checkbox"><span><strong>Xeques, capturas e ameaças</strong>, meus e dele.</span></label>
+   <label><input type="checkbox"><span><strong>Tem peça solta? Tem sinal tático?</strong></span></label>
+   <label><input type="checkbox"><span><strong>Sem tática?</strong> Pior peça · Casa forte · Coluna aberta · Para onde apontam os peões.</span></label>
+   <label><input type="checkbox"><span><strong>Blunder check:</strong> depois do meu lance, ele tem xeque, captura ou ameaça?</span></label>
+   <h4>Lembretes</h4>
+   <ul><li>Peça mais barata atacando mais cara = perigo.</li><li>Ataque só com 3 ou mais peças.</li><li>Na frente: troque peças. Atrás: evite trocas.</li><li>No final: rei para o centro, torre atrás do peão passado.</li></ul>
+   <div class="sum">
+    <div><b>Aula 1</b>Método de 4 passos em todo lance.</div>
+    <div><b>Aula 2</b>Peça solta cai; conte do mais barato ao mais caro.</div>
+    <div><b>Aula 3</b>Tática é padrão; padrão vem do volume.</div>
+    <div><b>Aula 4</b>Pior peça, casa forte, coluna aberta.</div>
+    <div><b>Aula 5</b>Os peões mostram onde atacar.</div>
+    <div><b>Aula 6</b>Mais atacantes que defensores.</div>
+    <div><b>Aula 7</b>Troque certo e saiba os finais de cor.</div>
+    <div><b>Aula 8</b>Repertório pequeno, tempo certo, análise sempre.</div>
+   </div>
+  </div>
+ </div>
+</section>
+<footer>Curso de xadrez em 8 aulas · tabuleiros com lances verificados</footer>
+
+<script>
+{
+const B = {"a1_pastor":{"title":"Amea\u00e7a em f7: o mate do pastor","frames":[{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR","san":null,"f":null,"t":null,"chk":null},{"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR","san":"1.e4","f":"e2","t":"e4","chk":null},{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR","san":"1...e5","f":"e7","t":"e5","chk":null},{"fen":"rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR","san":"2.Bc4","f":"f1","t":"c4","chk":null},{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR","san":"2...Nc6","f":"b8","t":"c6","chk":null},{"fen":"r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR","san":"3.Qh5","f":"d1","t":"h5","chk":null},{"fen":"r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR","san":"3...g6","f":"g7","t":"g6","chk":null},{"fen":"r1bqkbnr/pppp1p1p/2n3p1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR","san":"4.Qf3","f":"h5","t":"f3","chk":null},{"fen":"r1bqkb1r/pppp1p1p/2n2np1/4p3/2B1P3/5Q2/PPPP1PPP/RNB1K1NR","san":"4...Nf6","f":"g8","t":"f6","chk":null}],"marks":["f7"],"note":null},"a1_ng5":{"title":"Ng5 ataca f7 junto com o bispo","frames":[{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR","san":null,"f":null,"t":null,"chk":null},{"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR","san":"1.e4","f":"e2","t":"e4","chk":null},{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR","san":"1...e5","f":"e7","t":"e5","chk":null},{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","san":"2.Nf3","f":"g1","t":"f3","chk":null},{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","san":"2...Nc6","f":"b8","t":"c6","chk":null},{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R","san":"3.Bc4","f":"f1","t":"c4","chk":null},{"fen":"r1bqkb1r/pppp1ppp/2n2n2/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R","san":"3...Nf6","f":"g8","t":"f6","chk":null},{"fen":"r1bqkb1r/pppp1ppp/2n2n2/4p1N1/2B1P3/8/PPPP1PPP/RNBQK2R","san":"4.Ng5","f":"f3","t":"g5","chk":null},{"fen":"r1bqkb1r/ppp2ppp/2n2n2/3pp1N1/2B1P3/8/PPPP1PPP/RNBQK2R","san":"4...d5","f":"d7","t":"d5","chk":null}],"marks":["f7"],"note":null},"a1_legal":{"title":"O presente envenenado: mate de Legal","frames":[{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR","san":null,"f":null,"t":null,"chk":null},{"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR","san":"1.e4","f":"e2","t":"e4","chk":null},{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR","san":"1...e5","f":"e7","t":"e5","chk":null},{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","san":"2.Nf3","f":"g1","t":"f3","chk":null},{"fen":"rnbqkbnr/ppp2ppp/3p4/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","san":"2...d6","f":"d7","t":"d6","chk":null},{"fen":"rnbqkbnr/ppp2ppp/3p4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R","san":"3.Bc4","f":"f1","t":"c4","chk":null},{"fen":"rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/5N2/PPPP1PPP/RNBQK2R","san":"3...Bg4","f":"c8","t":"g4","chk":null},{"fen":"rn1qkbnr/ppp2ppp/3p4/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R","san":"4.Nc3","f":"b1","t":"c3","chk":null},{"fen":"rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R","san":"4...g6","f":"g7","t":"g6","chk":null},{"fen":"rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P1b1/2N5/PPPP1PPP/R1BQK2R","san":"5.Nxe5","f":"f3","t":"e5","chk":null},{"fen":"rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R","san":"5...Bxd1","f":"g4","t":"d1","chk":null},{"fen":"rn1qkbnr/ppp2B1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R","san":"6.Bxf7+","f":"c4","t":"f7","chk":"e8"},{"fen":"rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R","san":"6...Ke7","f":"e8","t":"e7","chk":null},{"fen":"rn1q1bnr/ppp1kB1p/3p2p1/3NN3/4P3/8/PPPP1PPP/R1BbK2R","san":"7.Nd5#","f":"c3","t":"d5","chk":"e7"}],"marks":[],"note":null},"a2_qa4":{"title":"Xeque que pega a pe\u00e7a solta","frames":[{"fen":"4k3/5ppp/8/n7/8/8/5PPP/3QK3","san":null,"f":null,"t":null,"chk":null},{"fen":"4k3/5ppp/8/n7/Q7/8/5PPP/4K3","san":"1.Qa4+","f":"d1","t":"a4","chk":"e8"},{"fen":"5k2/5ppp/8/n7/Q7/8/5PPP/4K3","san":"1...Kf8","f":"e8","t":"f8","chk":null},{"fen":"5k2/5ppp/8/Q7/8/8/5PPP/4K3","san":"2.Qxa5","f":"a4","t":"a5","chk":null}],"marks":["a5"],"note":null},"a2_bs":{"title":"Gambito Blackburne-Shilling","frames":[{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR","san":null,"f":null,"t":null,"chk":null},{"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR","san":"1.e4","f":"e2","t":"e4","chk":null},{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR","san":"1...e5","f":"e7","t":"e5","chk":null},{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","san":"2.Nf3","f":"g1","t":"f3","chk":null},{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","san":"2...Nc6","f":"b8","t":"c6","chk":null},{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R","san":"3.Bc4","f":"f1","t":"c4","chk":null},{"fen":"r1bqkbnr/pppp1ppp/8/4p3/2BnP3/5N2/PPPP1PPP/RNBQK2R","san":"3...Nd4","f":"c6","t":"d4","chk":null},{"fen":"r1bqkbnr/pppp1ppp/8/4N3/2BnP3/8/PPPP1PPP/RNBQK2R","san":"4.Nxe5","f":"f3","t":"e5","chk":null},{"fen":"r1b1kbnr/pppp1ppp/8/4N1q1/2BnP3/8/PPPP1PPP/RNBQK2R","san":"4...Qg5","f":"d8","t":"g5","chk":null},{"fen":"r1b1kbnr/pppp1Npp/8/6q1/2BnP3/8/PPPP1PPP/RNBQK2R","san":"5.Nxf7","f":"e5","t":"f7","chk":null},{"fen":"r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQK2R","san":"5...Qxg2","f":"g5","t":"g2","chk":null},{"fen":"r1b1kbnr/pppp1Npp/8/8/2BnP3/8/PPPP1PqP/RNBQKR2","san":"6.Rf1","f":"h1","t":"f1","chk":null},{"fen":"r1b1kbnr/pppp1Npp/8/8/2Bnq3/8/PPPP1P1P/RNBQKR2","san":"6...Qxe4+","f":"g2","t":"e4","chk":"e1"},{"fen":"r1b1kbnr/pppp1Npp/8/8/3nq3/8/PPPPBP1P/RNBQKR2","san":"7.Be2","f":"c4","t":"e2","chk":null},{"fen":"r1b1kbnr/pppp1Npp/8/8/4q3/5n2/PPPPBP1P/RNBQKR2","san":"7...Nf3#","f":"d4","t":"f3","chk":"e1"}],"marks":[],"note":null},"a2_c1":{"title":"Contagem: 2 atacantes contra 1 defensor","frames":[{"fen":"r3k3/ppp2ppp/2n5/4p3/8/5N2/PPP1QPPP/4K3","san":null,"f":null,"t":null,"chk":null},{"fen":"r3k3/ppp2ppp/2n5/4N3/8/8/PPP1QPPP/4K3","san":"1.Nxe5","f":"f3","t":"e5","chk":null},{"fen":"r3k3/ppp2ppp/8/4n3/8/8/PPP1QPPP/4K3","san":"1...Nxe5","f":"c6","t":"e5","chk":null},{"fen":"r3k3/ppp2ppp/8/4Q3/8/8/PPP2PPP/4K3","san":"2.Qxe5+","f":"e2","t":"e5","chk":"e8"}],"marks":["e5"],"note":null},"a2_c2":{"title":"Contagem: parar no meio do caminho","frames":[{"fen":"3qk3/ppp2ppp/4p3/3n4/2P5/2N5/PP3PPP/4K3","san":null,"f":null,"t":null,"chk":null},{"fen":"3qk3/ppp2ppp/4p3/3P4/8/2N5/PP3PPP/4K3","san":"1.cxd5","f":"c4","t":"d5","chk":null},{"fen":"3qk3/ppp2ppp/8/3p4/8/2N5/PP3PPP/4K3","san":"1...exd5","f":"e6","t":"d5","chk":null}],"marks":["d5"],"note":null},"a3_petrov":{"title":"Xeque descoberto: armadilha da Petrov","frames":[{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR","san":null,"f":null,"t":null,"chk":null},{"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR","san":"1.e4","f":"e2","t":"e4","chk":null},{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR","san":"1...e5","f":"e7","t":"e5","chk":null},{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","san":"2.Nf3","f":"g1","t":"f3","chk":null},{"fen":"rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","san":"2...Nf6","f":"g8","t":"f6","chk":null},{"fen":"rnbqkb1r/pppp1ppp/5n2/4N3/4P3/8/PPPP1PPP/RNBQKB1R","san":"3.Nxe5","f":"f3","t":"e5","chk":null},{"fen":"rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPP1PPP/RNBQKB1R","san":"3...Nxe4","f":"f6","t":"e4","chk":null},{"fen":"rnbqkb1r/pppp1ppp/8/4N3/4n3/8/PPPPQPPP/RNB1KB1R","san":"4.Qe2","f":"d1","t":"e2","chk":null},{"fen":"rnbqkb1r/pppp1ppp/5n2/4N3/8/8/PPPPQPPP/RNB1KB1R","san":"4...Nf6","f":"e4","t":"f6","chk":null},{"fen":"rnbqkb1r/pppp1ppp/2N2n2/8/8/8/PPPPQPPP/RNB1KB1R","san":"5.Nc6+","f":"e5","t":"c6","chk":"e8"}],"marks":[],"note":null},"a3_sobre":{"title":"Sobrecarga e mate no corredor","frames":[{"fen":"3r2k1/5ppp/3b4/8/8/8/5PPP/3RR1K1","san":null,"f":null,"t":null,"chk":null},{"fen":"3r2k1/5ppp/3R4/8/8/8/5PPP/4R1K1","san":"1.Rxd6","f":"d1","t":"d6","chk":null},{"fen":"6k1/5ppp/3r4/8/8/8/5PPP/4R1K1","san":"1...Rxd6","f":"d8","t":"d6","chk":null},{"fen":"4R1k1/5ppp/3r4/8/8/8/5PPP/6K1","san":"2.Re8#","f":"e1","t":"e8","chk":"g8"}],"marks":["d8"],"note":null},"a3_espeto":{"title":"Espeto: xeque e a torre de tr\u00e1s cai","frames":[{"fen":"4r3/8/8/4k3/8/8/8/R5K1","san":null,"f":null,"t":null,"chk":null},{"fen":"4r3/8/8/4k3/8/8/8/4R1K1","san":"1.Re1+","f":"a1","t":"e1","chk":"e5"},{"fen":"4r3/8/8/3k4/8/8/8/4R1K1","san":"1...Kd5","f":"e5","t":"d5","chk":null},{"fen":"4R3/8/8/3k4/8/8/8/6K1","san":"2.Rxe8","f":"e1","t":"e8","chk":null}],"marks":[],"note":null},"a3_sufoc":{"title":"Mate sufocado","frames":[{"fen":"6rk/6pp/8/6N1/8/8/8/K7","san":null,"f":null,"t":null,"chk":null},{"fen":"6rk/5Npp/8/8/8/8/8/K7","san":"1.Nf7#","f":"g5","t":"f7","chk":"h8"}],"marks":[],"note":null},"a3_beijo":{"title":"Mate do beijo","frames":[{"fen":"6k1/5p1p/5P1Q/8/8/8/8/K7","san":null,"f":null,"t":null,"chk":null},{"fen":"6k1/5pQp/5P2/8/8/8/8/K7","san":"1.Qg7#","f":"h6","t":"g7","chk":"g8"}],"marks":[],"note":null},"a4_d5":{"title":"O posto avan\u00e7ado em d5","frames":[{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR","san":null,"f":null,"t":null,"chk":null},{"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR","san":"1.e4","f":"e2","t":"e4","chk":null},{"fen":"rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR","san":"1...c5","f":"c7","t":"c5","chk":null},{"fen":"rnbqkbnr/pp1ppppp/8/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R","san":"2.Nf3","f":"g1","t":"f3","chk":null},{"fen":"rnbqkbnr/pp2pppp/3p4/2p5/4P3/5N2/PPPP1PPP/RNBQKB1R","san":"2...d6","f":"d7","t":"d6","chk":null},{"fen":"rnbqkbnr/pp2pppp/3p4/2p5/3PP3/5N2/PPP2PPP/RNBQKB1R","san":"3.d4","f":"d2","t":"d4","chk":null},{"fen":"rnbqkbnr/pp2pppp/3p4/8/3pP3/5N2/PPP2PPP/RNBQKB1R","san":"3...cxd4","f":"c5","t":"d4","chk":null},{"fen":"rnbqkbnr/pp2pppp/3p4/8/3NP3/8/PPP2PPP/RNBQKB1R","san":"4.Nxd4","f":"f3","t":"d4","chk":null},{"fen":"rnbqkb1r/pp2pppp/3p1n2/8/3NP3/8/PPP2PPP/RNBQKB1R","san":"4...Nf6","f":"g8","t":"f6","chk":null},{"fen":"rnbqkb1r/pp2pppp/3p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R","san":"5.Nc3","f":"b1","t":"c3","chk":null},{"fen":"rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R","san":"5...a6","f":"a7","t":"a6","chk":null},{"fen":"rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP1BPPP/R1BQK2R","san":"6.Be2","f":"f1","t":"e2","chk":null},{"fen":"rnbqkb1r/1p3ppp/p2p1n2/4p3/3NP3/2N5/PPP1BPPP/R1BQK2R","san":"6...e5","f":"e7","t":"e5","chk":null},{"fen":"rnbqkb1r/1p3ppp/p2p1n2/4p3/4P3/1NN5/PPP1BPPP/R1BQK2R","san":"7.Nb3","f":"d4","t":"b3","chk":null}],"marks":["d5"],"note":null},"a5_fr":{"title":"Francesa do Avan\u00e7o: ...c5 ataca a base","frames":[{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR","san":null,"f":null,"t":null,"chk":null},{"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR","san":"1.e4","f":"e2","t":"e4","chk":null},{"fen":"rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR","san":"1...e6","f":"e7","t":"e6","chk":null},{"fen":"rnbqkbnr/pppp1ppp/4p3/8/3PP3/8/PPP2PPP/RNBQKBNR","san":"2.d4","f":"d2","t":"d4","chk":null},{"fen":"rnbqkbnr/ppp2ppp/4p3/3p4/3PP3/8/PPP2PPP/RNBQKBNR","san":"2...d5","f":"d7","t":"d5","chk":null},{"fen":"rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR","san":"3.e5","f":"e4","t":"e5","chk":null},{"fen":"rnbqkbnr/pp3ppp/4p3/2ppP3/3P4/8/PPP2PPP/RNBQKBNR","san":"3...c5","f":"c7","t":"c5","chk":null}],"marks":["d4"],"note":null},"a5_iqp":{"title":"Cavalo bloqueando o pe\u00e3o isolado","frames":[{"fen":"5k2/pp3ppp/8/3p4/8/1N6/PP3PPP/5K2","san":null,"f":null,"t":null,"chk":null},{"fen":"5k2/pp3ppp/8/3p4/3N4/8/PP3PPP/5K2","san":"1.Nd4","f":"b3","t":"d4","chk":null}],"marks":["d5"],"note":null},"a5_maj":{"title":"Maioria na ala da dama: o candidato","frames":[{"fen":"8/pp3kpp/8/8/8/8/PPP3PP/6K1","san":null,"f":null,"t":null,"chk":null},{"fen":"8/pp3kpp/8/8/2P5/8/PP4PP/6K1","san":"1.c4","f":"c2","t":"c4","chk":null},{"fen":"8/pp2k1pp/8/8/2P5/8/PP4PP/6K1","san":"1...Ke7","f":"f7","t":"e7","chk":null},{"fen":"8/pp2k1pp/8/8/1PP5/8/P5PP/6K1","san":"2.b4","f":"b2","t":"b4","chk":null},{"fen":"8/pp1k2pp/8/8/1PP5/8/P5PP/6K1","san":"2...Kd7","f":"e7","t":"d7","chk":null},{"fen":"8/pp1k2pp/8/2P5/1P6/8/P5PP/6K1","san":"3.c5","f":"c4","t":"c5","chk":null}],"marks":[],"note":null},"a6_grego":{"title":"O sacrif\u00edcio Bxh7+","frames":[{"fen":"r4rk1/pbqn1ppp/1p2p3/2ppP3/3P4/2PB1N2/PP1N1PPP/R1BQ1RK1","san":null,"f":null,"t":null,"chk":null},{"fen":"r4rk1/pbqn1ppB/1p2p3/2ppP3/3P4/2P2N2/PP1N1PPP/R1BQ1RK1","san":"1.Bxh7+","f":"d3","t":"h7","chk":"g8"},{"fen":"r4r2/pbqn1ppk/1p2p3/2ppP3/3P4/2P2N2/PP1N1PPP/R1BQ1RK1","san":"1...Kxh7","f":"g8","t":"h7","chk":null},{"fen":"r4r2/pbqn1ppk/1p2p3/2ppP1N1/3P4/2P5/PP1N1PPP/R1BQ1RK1","san":"2.Ng5+","f":"f3","t":"g5","chk":"h7"},{"fen":"r4rk1/pbqn1pp1/1p2p3/2ppP1N1/3P4/2P5/PP1N1PPP/R1BQ1RK1","san":"2...Kg8","f":"h7","t":"g8","chk":null},{"fen":"r4rk1/pbqn1pp1/1p2p3/2ppP1NQ/3P4/2P5/PP1N1PPP/R1B2RK1","san":"3.Qh5","f":"d1","t":"h5","chk":null}],"marks":["h7"],"note":null},"a6_qh6":{"title":"Dama e cavalo contra o roque com ...g6","frames":[{"fen":"5rk1/5p1p/6pQ/6N1/8/8/5PPP/6K1","san":null,"f":null,"t":null,"chk":null},{"fen":"5rk1/5p1Q/6p1/6N1/8/8/5PPP/6K1","san":"1.Qxh7#","f":"h6","t":"h7","chk":"g8"}],"marks":[],"note":null},"a7_op_b":{"title":"Oposi\u00e7\u00e3o: vez das pretas, brancas ganham","frames":[{"fen":"8/4k3/8/4K3/4P3/8/8/8","san":null,"f":null,"t":null,"chk":null},{"fen":"8/3k4/8/4K3/4P3/8/8/8","san":"1...Kd7","f":"e7","t":"d7","chk":null},{"fen":"8/3k4/5K2/8/4P3/8/8/8","san":"2.Kf6","f":"e5","t":"f6","chk":null},{"fen":"8/8/3k1K2/8/4P3/8/8/8","san":"2...Kd6","f":"d7","t":"d6","chk":null},{"fen":"8/8/3k1K2/4P3/8/8/8/8","san":"3.e5+","f":"e4","t":"e5","chk":"d6"}],"marks":["d6","e6","f6"],"note":null},"a7_op_w":{"title":"Oposi\u00e7\u00e3o: vez das brancas, empate","frames":[{"fen":"8/4k3/8/4K3/4P3/8/8/8","san":null,"f":null,"t":null,"chk":null},{"fen":"8/4k3/8/5K2/4P3/8/8/8","san":"1.Kf5","f":"e5","t":"f5","chk":null},{"fen":"8/5k2/8/5K2/4P3/8/8/8","san":"1...Kf7","f":"e7","t":"f7","chk":null},{"fen":"8/5k2/8/4PK2/8/8/8/8","san":"2.e5","f":"e4","t":"e5","chk":null},{"fen":"8/4k3/8/4PK2/8/8/8/8","san":"2...Ke7","f":"f7","t":"e7","chk":null},{"fen":"8/4k3/4P3/5K2/8/8/8/8","san":"3.e6","f":"e5","t":"e6","chk":null},{"fen":"4k3/8/4P3/5K2/8/8/8/8","san":"3...Ke8","f":"e7","t":"e8","chk":null},{"fen":"4k3/8/4PK2/8/8/8/8/8","san":"4.Kf6","f":"f5","t":"f6","chk":null},{"fen":"5k2/8/4PK2/8/8/8/8/8","san":"4...Kf8","f":"e8","t":"f8","chk":null},{"fen":"5k2/4P3/5K2/8/8/8/8/8","san":"5.e7+","f":"e6","t":"e7","chk":"f8"},{"fen":"4k3/4P3/5K2/8/8/8/8/8","san":"5...Ke8","f":"f8","t":"e8","chk":null},{"fen":"4k3/4P3/4K3/8/8/8/8/8","san":"6.Ke6","f":"f6","t":"e6","chk":null}],"marks":[],"note":null},"a7_quad":{"title":"Regra do quadrado","frames":[{"fen":"8/8/8/P3k3/8/8/8/7K","san":null,"f":null,"t":null,"chk":null},{"fen":"8/8/3k4/P7/8/8/8/7K","san":"1...Kd6","f":"e5","t":"d6","chk":null},{"fen":"8/8/P2k4/8/8/8/8/7K","san":"2.a6","f":"a5","t":"a6","chk":null},{"fen":"8/2k5/P7/8/8/8/8/7K","san":"2...Kc7","f":"d6","t":"c7","chk":null},{"fen":"8/P1k5/8/8/8/8/8/7K","san":"3.a7","f":"a6","t":"a7","chk":null},{"fen":"8/Pk6/8/8/8/8/8/7K","san":"3...Kb7","f":"c7","t":"b7","chk":null},{"fen":"Q7/1k6/8/8/8/8/8/7K","san":"4.a8=Q+","f":"a7","t":"a8","chk":"b7"},{"fen":"k7/8/8/8/8/8/8/7K","san":"4...Kxa8","f":"b7","t":"a8","chk":null}],"marks":["a5","a6","a7","a8","b5","b6","b7","b8","c5","c6","c7","c8","d5","d6","d7","d8"],"note":null},"a7_torre":{"title":"Pe\u00e3o de torre com o rei no canto: empate","frames":[{"fen":"7k/8/8/6K1/7P/8/8/8","san":null,"f":null,"t":null,"chk":null},{"fen":"7k/8/6K1/8/7P/8/8/8","san":"1.Kg6","f":"g5","t":"g6","chk":null},{"fen":"6k1/8/6K1/8/7P/8/8/8","san":"1...Kg8","f":"h8","t":"g8","chk":null},{"fen":"6k1/8/6K1/7P/8/8/8/8","san":"2.h5","f":"h4","t":"h5","chk":null},{"fen":"7k/8/6K1/7P/8/8/8/8","san":"2...Kh8","f":"g8","t":"h8","chk":null},{"fen":"7k/8/6KP/8/8/8/8/8","san":"3.h6","f":"h5","t":"h6","chk":null},{"fen":"6k1/8/6KP/8/8/8/8/8","san":"3...Kg8","f":"h8","t":"g8","chk":null},{"fen":"6k1/7P/6K1/8/8/8/8/8","san":"4.h7+","f":"h6","t":"h7","chk":"g8"},{"fen":"7k/7P/6K1/8/8/8/8/8","san":"4...Kh8","f":"g8","t":"h8","chk":null},{"fen":"7k/7P/7K/8/8/8/8/8","san":"5.Kh6","f":"g6","t":"h6","chk":null}],"marks":["h8"],"note":null},"a8_ita":{"title":"Brancas: Italiana (e a resposta 3...Bc5)","frames":[{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR","san":null,"f":null,"t":null,"chk":null},{"fen":"rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR","san":"1.e4","f":"e2","t":"e4","chk":null},{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR","san":"1...e5","f":"e7","t":"e5","chk":null},{"fen":"rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","san":"2.Nf3","f":"g1","t":"f3","chk":null},{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R","san":"2...Nc6","f":"b8","t":"c6","chk":null},{"fen":"r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R","san":"3.Bc4","f":"f1","t":"c4","chk":null},{"fen":"r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R","san":"3...Bc5","f":"f8","t":"c5","chk":null},{"fen":"r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R","san":"4.c3","f":"c2","t":"c3","chk":null},{"fen":"r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2P2N2/PP1P1PPP/RNBQK2R","san":"4...Nf6","f":"g8","t":"f6","chk":null},{"fen":"r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R","san":"5.d3","f":"d2","t":"d3","chk":null},{"fen":"r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQK2R","san":"5...d6","f":"d7","t":"d6","chk":null},{"fen":"r1bqk2r/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1","san":"6.O-O","f":"e1","t":"g1","chk":null},{"fen":"r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2PP1N2/PP3PPP/RNBQ1RK1","san":"6...O-O","f":"e8","t":"g8","chk":null}],"marks":[],"note":null},"a8_qgd":{"title":"Pretas contra 1.d4: Gambito da Dama Recusado","frames":[{"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR","san":null,"f":null,"t":null,"chk":null},{"fen":"rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR","san":"1.d4","f":"d2","t":"d4","chk":null},{"fen":"rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR","san":"1...d5","f":"d7","t":"d5","chk":null},{"fen":"rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR","san":"2.c4","f":"c2","t":"c4","chk":null},{"fen":"rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR","san":"2...e6","f":"e7","t":"e6","chk":null},{"fen":"rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR","san":"3.Nc3","f":"b1","t":"c3","chk":null},{"fen":"rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR","san":"3...Nf6","f":"g8","t":"f6","chk":null},{"fen":"rnbqkb1r/ppp2ppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR","san":"4.Bg5","f":"c1","t":"g5","chk":null},{"fen":"rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N5/PP2PPPP/R2QKBNR","san":"4...Be7","f":"f8","t":"e7","chk":null},{"fen":"rnbqk2r/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR","san":"5.e3","f":"e2","t":"e3","chk":null},{"fen":"rnbq1rk1/ppp1bppp/4pn2/3p2B1/2PP4/2N1P3/PP3PPP/R2QKBNR","san":"5...O-O","f":"e8","t":"g8","chk":null}],"marks":[],"note":null}};
+const G = {K:"♚",Q:"♛",R:"♜",B:"♝",N:"♞",P:"♟"};
+const files = "abcdefgh";
+function parse(fen){const m={};fen.split("/").forEach((row,ri)=>{let f=0;for(const ch of row){if(/\d/.test(ch)){f+=+ch}else{m[files[f]+(8-ri)]=ch;f++}}});return m}
+function mount(el){
+  const d=B[el.dataset.b]; if(!d) return;
+  const hero=el.classList.contains("hero-bd");
+  el.innerHTML=(hero?'<p class="btitle"></p>':'')+'<div class="board" role="img"></div><div class="ctl"><button data-a="first" aria-label="Início">⏮</button><button data-a="prev" aria-label="Lance anterior">◀</button><button data-a="next" aria-label="Próximo lance">▶</button><button data-a="last" aria-label="Final">⏭</button><button data-a="play" class="play">Reproduzir</button></div><div class="mv"></div>';
+  if(hero) el.querySelector(".btitle").textContent=d.title;
+  const bd=el.querySelector(".board"), mv=el.querySelector(".mv"), play=el.querySelector(".play");
+  bd.setAttribute("aria-label",d.title);
+  mv.innerHTML=d.frames.slice(1).map((f,i)=>'<button data-i="'+(i+1)+'"></button>').join("");
+  mv.querySelectorAll("button").forEach((b,i)=>b.textContent=d.frames[i+1].san);
+  let i=0,timer=null;
+  function draw(){
+    const f=d.frames[i], m=parse(f.fen); let h="";
+    for(let r=8;r>=1;r--)for(let c=0;c<8;c++){
+      const s=files[c]+r, p=m[s];
+      let cls="sq"+((c+r)%2===1?" d":"")+((s===f.f||s===f.t)?" h":"")+(d.marks.includes(s)?" m":"")+(s===f.chk?" k":"");
+      h+='<div class="'+cls+'">'+(c===0?'<span class="co r">'+r+'</span>':'')+(r===1?'<span class="co f">'+files[c]+'</span>':'')
+        +(p?'<span class="pc '+(p===p.toUpperCase()?"w":"b")+'">'+G[p.toUpperCase()]+'︎</span>':'')+'</div>';
+    }
+    bd.innerHTML=h;
+    mv.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));
+  }
+  function stop(){clearInterval(timer);timer=null;play.textContent="Reproduzir"}
+  function start(){if(i>=d.frames.length-1)i=0;draw();play.textContent="Pausar";timer=setInterval(()=>{if(i>=d.frames.length-1){stop();if(hero)setTimeout(()=>{i=0;draw();start()},2600);return}i++;draw()},1100)}
+  el.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b) return;
+    if(b.dataset.i){stop();i=+b.dataset.i;draw();return}
+    const a=b.dataset.a;
+    if(a==="play"){timer?stop():start();return}
+    stop();
+    if(a==="first")i=0; if(a==="last")i=d.frames.length-1;
+    if(a==="prev")i=Math.max(0,i-1); if(a==="next")i=Math.min(d.frames.length-1,i+1);
+    draw();
+  });
+  draw();
+  if(el.dataset.auto && !matchMedia("(prefers-reduced-motion:reduce)").matches) setTimeout(start,900);
+}
+document.querySelectorAll(".bd").forEach(mount);
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+
+const bar=document.getElementById("bar"), links=[...document.querySelectorAll("nav.top a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+function onScroll(){
+  const h=document.documentElement; bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+  let cur=0; secs.forEach((s,k)=>{if(s&&s.getBoundingClientRect().top<140)cur=k});
+  links.forEach((a,k)=>a.classList.toggle("on",k===cur));
+}
+addEventListener("scroll",onScroll,{passive:true}); onScroll();
+
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let k=0,p=c;while(p=p.previousElementSibling)k+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[k]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+document.querySelectorAll('.stack td').forEach(c=>{let k=0,p=c;while(p=p.previousElementSibling)k+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[k]?.textContent||''});
+}
+</script>
+</body>
+</html>
